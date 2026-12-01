@@ -416,7 +416,7 @@ function openReserve(p){
     var n=$("#rn").value.trim(),ph=$("#rp").value.trim();
     if(!n||!ph){toast("اكتبي الاسم والموبايل");return}
     if(!shot){toast("ارفعي صورة التحويل الأول");return}
-    var id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    var AL="23456789ABCDEFGHJKMNPQRSTUVWXYZ",mk=function(){var o="YB-";for(var q=0;q<4;q++)o+=AL.charAt(Math.floor(Math.random()*AL.length));return o},id=mk();
     var rec={ts:Date.now(),status:"new",name:n,phone:ph,product:p.name,productId:p.id,size:sel.size,color:sel.color,deposit:dep,price:money(p.price)==null?"":money(p.price),shot:shot};
     var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"";
     var key="";try{var ar=new Uint8Array(20);crypto.getRandomValues(ar);key=Array.prototype.map.call(ar,function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}catch(e){key=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,32)}
@@ -426,9 +426,13 @@ function openReserve(p){
     var wa=function(){var w=null;try{w=window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank")}catch(e){}if(!w)location.href="https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg)};
     window.__lastMsg=msg;
     $("#rsend").disabled=true;
-    var jobs=[];
-    if(db){jobs.push(db.ref("yobe/shots/"+key).set(shot));jobs.push(db.ref("yobe/reservations/"+id).set(rec))}
-    Promise.all(jobs).then(function(){wa();closeOv("#ovR");toast("اتبعت لواتساب المحل مع لينك صورة التحويل")}).catch(function(){$("#rsend").disabled=false;toast("حصلت مشكلة في رفع الصورة، جرّبي تاني")});
+    var tries=0;
+    function put(){
+      db.ref("yobe/reservations/"+id).set(rec).then(function(){return db.ref("yobe/shots/"+key).set(shot)}).then(function(){
+        msg=msg.replace(/كود الحجز: \S+/,"كود الحجز: "+id);wa();closeOv("#ovR");toast("اتبعت لواتساب المحل. كود حجزك "+id)
+      }).catch(function(){if(++tries<4){id=mk();put()}else{$("#rsend").disabled=false;toast("حصلت مشكلة في رفع الصورة، جرّبي تاني")}});
+    }
+    if(db)put();else{wa();closeOv("#ovR")}
   };
 }
 function applyRemote(v){
