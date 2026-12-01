@@ -4,141 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>the home — عمرو محمد عبد الرحيم</title>
-<meta name="description" content="the home — بورتفوليو عمرو محمد عبد الرحيم: مواقع عربية RTL سريعة وشكلها محترم — تعليم، مطاعم، صيدليات وبراندات. كل موقع بيفتح على لينكه.">
+<meta name="description" content="the home: بيت فيه المواقع اللي عملتها. نواة، STORY، صيدلية النور، وإمبراطور — كل موقع في غرفة، وكل غرفة بتفتح على لينكها.">
 <meta name="theme-color" content="#f7f5f1">
+<meta name="robots" content="noarchive,noimageindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c3f5e'/%3E%3Cpath d='M14 30 32 15l18 15' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 30v18h24V30' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='28' y='36' width='8' height='12' fill='%23e6c07a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
 --bg:#f7f5f1;--paper:#ffffff;--ink:#101418;--ink2:#2a3138;--mut:#6b737b;--line:#e3ded5;--line2:#d2ccc1;
---acc:#1c3f5e;--acc2:#b07d2a;--soft:#eef1f4;
+--acc:#1c3f5e;--acc2:#b07d2a;--soft:#eef1f4;--roof:#16232f;
 --sh:0 1px 2px rgba(16,20,24,.05),0 18px 40px -28px rgba(16,20,24,.45);
 --sh2:0 2px 8px rgba(16,20,24,.06),0 34px 70px -44px rgba(16,20,24,.6);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-img{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.demo{background:var(--ink);color:#c9d2da;font-size:12px;text-align:center;padding:7px 14px;letter-spacing:.2px}
+.demo{background:var(--ink);color:#c9d2da;font-size:12px;text-align:center;padding:7px 14px}
 .demo b{color:#fff}
-header{position:sticky;top:0;z-index:50;background:rgba(247,245,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px;letter-spacing:-.2px}
-.brand i{width:42px;height:42px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900}
-.brand span small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:.3px}
+header{position:sticky;top:0;z-index:50;background:rgba(247,245,241,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px;letter-spacing:-.2px}
+.brand .mark{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:var(--acc);display:grid;place-items:center;box-shadow:var(--sh)}
+.brand .mark svg{width:26px;height:26px}
+.brand span small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:.2px}
 nav{display:flex;gap:22px;font-weight:700;font-size:14.5px;color:var(--ink2)}
 nav a:hover{color:var(--acc)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;font-weight:800;font-size:14.5px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);box-shadow:var(--sh);transition:.18s}
 .btn:hover{transform:translateY(-1px);border-color:var(--acc)}
 .btn.solid{background:var(--acc);color:#fff;border-color:var(--acc)}
 .btn.wa{background:#0d7a4d;color:#fff;border-color:#0d7a4d}
-.hero{padding:64px 0 40px}
-.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.15;font-weight:900;letter-spacing:-1.4px;max-width:16ch}
+
+/* hero */
+.hero{padding:56px 0 26px}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:2.2px;font-weight:800;color:var(--acc2);margin-bottom:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5vw,60px);line-height:1.16;font-weight:900;letter-spacing:-1.3px;max-width:15ch}
 .hero h1 em{font-style:normal;color:var(--acc2)}
-.hero p{max-width:56ch;color:var(--mut);font-size:17px;margin:20px 0 28px}
-.hero .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
-.stats div b{display:block;font-size:24px;font-weight:900;letter-spacing:-.5px}
-.stats div span{font-size:12.5px;color:var(--mut);font-weight:600}
-h2{font-size:clamp(26px,3.6vw,40px);font-weight:900;letter-spacing:-.8px;margin-bottom:8px}
-.sub{color:var(--mut);max-width:60ch;margin-bottom:26px;font-size:15.5px}
-section{padding:44px 0}
-.eyebrow{display:block;font-size:11.5px;letter-spacing:2.4px;font-weight:800;color:var(--acc2);margin-bottom:10px;text-transform:uppercase}
+.hero p{max-width:52ch;color:var(--mut);font-size:16.5px;margin:18px 0 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* house graphic */
+.house{position:relative;padding:26px 18px 18px}
+.house .roof{height:74px;background:var(--roof);clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 -6px -14px}
+.house .body{background:var(--paper);border:1px solid var(--line2);border-radius:18px;padding:22px;box-shadow:var(--sh2);position:relative}
+.house .body::after{content:"";position:absolute;inset:auto 0 -10px 0;height:10px;margin:0 34px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,rgba(16,20,24,.10),transparent)}
+.windows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.win{position:relative;border-radius:12px;padding:14px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;transition:.2s;border:3px solid #fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
+.win:hover{transform:translateY(-3px)}
+.win b{font-size:13px;font-weight:900;letter-spacing:.2px}
+.win small{font-size:10.5px;opacity:.85;font-weight:600}
+.win::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.18))}
+.win span{position:relative}
+.w1{background:#0f6b62}.w2{background:#14110f}.w3{background:#1e5fa8}.w4{background:#243b55}
+.door{position:relative;margin:16px auto 0;width:76px;height:74px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#1c3f5e,#16232f);display:grid;place-items:center;box-shadow:inset 0 0 0 3px #fff,0 10px 22px -14px rgba(0,0,0,.6)}
+.door i{width:6px;height:6px;border-radius:50%;background:#e6c07a;position:absolute;inset-inline-end:10px;top:36px}
+.house .cap{text-align:center;font-size:11.5px;color:var(--mut);font-weight:700;margin-top:14px;letter-spacing:.3px}
+
+/* sections */
+section{padding:40px 0}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.8px;margin-bottom:8px}
+.sub{color:var(--mut);max-width:58ch;margin-bottom:24px;font-size:15.5px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:.22s}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:.22s;position:relative}
 .card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--line2)}
-.shot{position:relative;height:300px;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden}
+.shot{position:relative;height:290px;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden}
 .shot iframe{width:1280px;height:820px;border:0;transform:scale(.5);transform-origin:top right;pointer-events:none;position:absolute;top:0;right:0}
-.shot .lock{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#101418,#1c3f5e);color:#e8eef4;font-weight:800;gap:8px;text-align:center}
-.shot .lock b{font-size:15px}
+.shot .lock{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#101418,#243b55);color:#e8eef4;text-align:center}
+.shot .lock b{font-size:15px;display:block;font-weight:900}
 .shot .lock span{font-size:12px;color:#a9b8c6;font-weight:600}
 .tag{position:absolute;top:12px;inset-inline-start:12px;z-index:2;background:rgba(16,20,24,.82);color:#fff;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:99px;backdrop-filter:blur(6px)}
 .tag.sample{background:rgba(176,125,42,.92)}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.body h3{font-size:19px;font-weight:900;letter-spacing:-.3px}
-.body p{font-size:13.8px;color:var(--mut);line-height:1.85}
+.room{position:absolute;top:12px;inset-inline-end:12px;z-index:2;background:#fff;color:var(--acc);font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:8px;box-shadow:var(--sh)}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.body h3{font-size:18.5px;font-weight:900;letter-spacing:-.3px}
+.body p{font-size:13.8px;color:var(--mut);line-height:1.8}
 .body .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .chip{font-size:11.5px;font-weight:800;color:var(--acc);background:#e9eef3;padding:3px 10px;border-radius:8px}
 .open{font-weight:800;font-size:13.5px;color:var(--acc)}
 .open:hover{text-decoration:underline}
+
+/* how */
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .how div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh)}
 .how b{display:block;font-size:15.5px;font-weight:900;margin-bottom:6px}
 .how p{font-size:13.5px;color:var(--mut)}
 .how i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e9eef3;color:var(--acc);font-style:normal;font-weight:900;margin-bottom:12px}
-.contact{background:var(--ink);color:#eef2f6;border-radius:24px;padding:40px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+
+/* contact + footer */
+.contact{background:var(--ink);color:#eef2f6;border-radius:24px;padding:38px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
 .contact h2{color:#fff;margin-bottom:6px}
 .contact p{color:#a9b8c6;font-size:14.5px;max-width:44ch}
-footer{margin-top:50px;background:var(--ink);color:#c9d2da;padding:36px 0 28px}
+footer{margin-top:46px;background:var(--ink);color:#c9d2da;padding:34px 0 26px}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
 footer h5{color:#fff;font-size:13.5px;font-weight:800;margin-bottom:10px}
 footer a{display:block;font-size:13.5px;opacity:.8;margin:5px 0}
 footer a:hover{opacity:1;color:#e6c07a}
+footer .brand .mark{background:#243b55}
 .credit{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;font-size:12.5px;opacity:.85}
 .credit b{color:#fff}
 .credit a{display:inline;margin:0;color:#e6c07a;font-weight:800}
 .cp{margin-top:12px;text-align:center;font-size:12px;opacity:.55}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}.hero{padding:40px 0 24px}.shot{height:230px}.shot iframe{transform:scale(.34);transform-origin:top right}.contact{padding:26px}}
-@media print{html{display:none!important}}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr}.hero-g{grid-template-columns:1fr;gap:26px}.hero{padding:34px 0 10px}footer .cols{grid-template-columns:1fr}.shot{height:220px}.shot iframe{transform:scale(.34)}.contact{padding:24px}.house{padding:18px 6px 6px}}
 </style>
 </head>
 <body>
-<div class="demo">نموذج تجريبي (Demo) — الصفحات المعروضة أمثلة من شغلي، وكل اللينكات بتفتح فعليًا · واتساب <b>01067763081</b></div>
+<div class="demo">نموذج تجريبي (Demo) — كل اللينكات بتفتح فعلًا · واتساب <b>01067763081</b></div>
 
 <header>
  <div class="wrap top">
-  <a class="brand" href="#top"><i>th</i><span>the home<small>عمرو محمد عبد الرحيم · تصميم وتطوير مواقع</small></span></a>
-  <nav><a href="#sites">المواقع</a><a href="#how">إزاي بشتغل</a><a href="#contact">تواصل</a></nav>
+  <a class="brand" href="#top">
+   <span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 31 32 14l20 17" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 31v20h26V31" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="28" y="38" width="8" height="13" fill="#e6c07a"/></svg></span>
+   <span>the home<small>عمرو محمد عبد الرحيم · تصميم وتطوير مواقع</small></span>
+  </a>
+  <nav><a href="#rooms">الغرف</a><a href="#how">إزاي بشتغل</a><a href="#contact">تواصل</a></nav>
   <a class="btn wa" href="https://wa.me/201067763081" target="_blank" rel="noopener">كلّمنا واتساب</a>
  </div>
 </header>
 
 <main id="top">
  <section class="hero">
-  <div class="wrap">
-   <span class="eyebrow">the home · portfolio 2026</span>
-   <h1>مواقع بتتبني صح، وتفتح <em>بسرعة</em>.</h1>
-   <p>بصمّم وبعمل مواقع عربية RTL بتشتغل على الموبايل من أول ثانية: صفحات واضحة، شكل محترم، وطلب أو تواصل على واتساب من غير خطوات زيادة. تحت المواقع الأربعة اللي عملتها — كل واحد بيفتح على لينكه.</p>
-   <div class="row">
-    <a class="btn solid" href="#sites">شوف المواقع</a>
-    <a class="btn" href="https://wa.me/201067763081" target="_blank" rel="noopener">اطلب موقعك</a>
+  <div class="wrap hero-g">
+   <div>
+    <span class="eyebrow">the home · portfolio 2026</span>
+    <h1>بيت واحد، وفيه كل <em>المواقع</em> اللي عملتها.</h1>
+    <p>the home هو بيت المواقع: كل موقع في غرفة، وكل غرفة فيها شغل كامل بيفتح على لينكه. مواقع عربية RTL، سريعة، وتشتغل على الموبايل من أول ثانية.</p>
+    <div class="row">
+     <a class="btn solid" href="#rooms">افتح الغرف</a>
+     <a class="btn" href="https://wa.me/201067763081" target="_blank" rel="noopener">اطلب موقعك</a>
+    </div>
    </div>
-   <div class="stats">
-    <div><b>4</b><span>مواقع جاهزة</span></div>
-    <div><b>كلها</b><span>RTL · موبايل أولًا</span></div>
-    <div><b>صفحة واحدة</b><span>سريعة وسهلة التعديل</span></div>
+   <div class="house">
+    <div class="roof"></div>
+    <div class="body">
+     <div class="windows">
+      <a class="win w1" href="https://maroteramega.github.io/nawaa/" target="_blank" rel="noopener"><span><b>نواة</b></span><span><small>معمل Science</small></span></a>
+      <a class="win w2" href="https://maroteramega.github.io/story-cin-m4v9zp/" target="_blank" rel="noopener"><span><b>STORY</b></span><span><small>Denim</small></span></a>
+      <a class="win w3" href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener"><span><b>النور</b></span><span><small>صيدلية</small></span></a>
+      <a class="win w4" href="https://emprator-eg.github.io/emperator/" target="_blank" rel="noopener"><span><b>إمبراطور</b></span><span><small>محمي</small></span></a>
+     </div>
+     <div class="door"><i></i></div>
+    </div>
+    <div class="cap">٤ غرف · كل واحدة موقع كامل</div>
    </div>
   </div>
  </section>
 
- <section id="sites">
+ <section id="rooms">
   <div class="wrap">
-   <span class="eyebrow">01 · المواقع</span>
-   <h2>مواقع عملتها</h2>
-   <p class="sub">اضغط على أي كارت يفتح الموقع الحقيقي في تاب جديد. المعاينة اللي جوه الكارت حيّة من نفس اللينك.</p>
+   <span class="eyebrow">01 · الغرف</span>
+   <h2>غرف البيت</h2>
+   <p class="sub">كل كارت غرفة: المعاينة جوه الكارت حيّة من نفس لينك الموقع، والضغط عليه بيفتحه في تاب جديد.</p>
    <div class="grid">
+
     <article class="card">
-     <div class="shot"><span class="tag sample">نموذج تجريبي</span><iframe src="https://maroteramega.github.io/nawaa/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title="نواة"></iframe></div>
+     <div class="shot"><span class="room">غرفة 01</span><span class="tag sample">نموذج تجريبي</span><iframe src="https://maroteramega.github.io/nawaa/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title="نواة"></iframe></div>
      <div class="body"><h3>نواة — معمل Science</h3><p>منصة مدرس علوم: تجربة تركيب مركبات، جدول كورسات دوري، وشات بيرد على أسئلة الطلبة فورًا.</p>
       <div class="meta"><span class="chip">تعليم</span><a class="open" href="https://maroteramega.github.io/nawaa/" target="_blank" rel="noopener">افتح الموقع ↗</a></div></div>
     </article>
+
     <article class="card">
-     <div class="shot"><span class="tag sample">نموذج تجريبي</span><iframe src="https://maroteramega.github.io/story-cin-m4v9zp/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title="STORY"></iframe></div>
-     <div class="body"><h3>STORY — Denim</h3><p>براند دنيم بالإنجليزي بإحساس سينمائي: كولكشنات، فروع، تقييمات، وتجربة تصفح هادية.</p>
+     <div class="shot"><span class="room">غرفة 02</span><span class="tag sample">نموذج تجريبي</span><iframe src="https://maroteramega.github.io/story-cin-m4v9zp/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title="STORY"></iframe></div>
+     <div class="body"><h3>STORY — Denim</h3><p>براند دنيم بالإنجليزي بإحساس سينمائي: كولكشنات، فروع، وتقييمات، وتجربة تصفح هادية.</p>
       <div class="meta"><span class="chip">براند · متجر</span><a class="open" href="https://maroteramega.github.io/story-cin-m4v9zp/" target="_blank" rel="noopener">افتح الموقع ↗</a></div></div>
     </article>
+
     <article class="card">
-     <div class="shot"><span class="tag sample">نموذج تجريبي</span><iframe src="https://maroteramega.github.io/pharmacy-nour/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title="صيدلية النور"></iframe></div>
+     <div class="shot"><span class="room">غرفة 03</span><span class="tag sample">نموذج تجريبي</span><iframe src="https://maroteramega.github.io/pharmacy-nour/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title="صيدلية النور"></iframe></div>
      <div class="body"><h3>صيدلية النور</h3><p>طلب دوا على واتساب، رفع صورة الروشتة، وحجز عند دكتور في العيادة اللي جوه الصيدلية.</p>
       <div class="meta"><span class="chip">صيدلية</span><a class="open" href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener">افتح الموقع ↗</a></div></div>
     </article>
+
     <article class="card">
-     <div class="shot"><span class="tag">موقع محمي</span><div class="lock"><b>محمي بكلمة سر</b><span>اضغط لفتح صفحة الدخول</span></div></div>
+     <div class="shot"><span class="room">غرفة 04</span><span class="tag">موقع محمي</span><div class="lock"><div><b>محمي بكلمة سر</b><span>اضغط لفتح صفحة الدخول</span></div></div></div>
      <div class="body"><h3>إمبراطور</h3><p>موقع بيفتح على صفحة دخول محمية، مخصص لصاحبه — مثال على صفحات محتاجة صلاحية.</p>
       <div class="meta"><span class="chip">محمي</span><a class="open" href="https://emprator-eg.github.io/emperator/" target="_blank" rel="noopener">افتح الموقع ↗</a></div></div>
     </article>
+
    </div>
   </div>
  </section>
@@ -147,7 +191,7 @@ footer a:hover{opacity:1;color:#e6c07a}
   <div class="wrap">
    <span class="eyebrow">02 · الطريقة</span>
    <h2>إزاي بشتغل</h2>
-   <p class="sub">من غير تعقيد: كل حاجة على صفحة واحدة سريعة، وبتتعدل في دقايق.</p>
+   <p class="sub">من غير تعقيد: كل موقع صفحة واحدة سريعة، وبيتعدل في دقايق.</p>
    <div class="how">
     <div><i>1</i><b>الصفحة بتتظبط على العميل</b><p>الألوان والكلام والمنيو على مقاس النشاط، مش قالب جاهز.</p></div>
     <div><i>2</i><b>الطلب على واتساب</b><p>مفيش سلة معقدة ولا تسجيل: العميل بيكتب طلبه ويبعته على واتساب جاهز.</p></div>
@@ -159,7 +203,7 @@ footer a:hover{opacity:1;color:#e6c07a}
  <section id="contact">
   <div class="wrap">
    <div class="contact">
-    <div><h2>عايز موقع لنشاطك؟</h2><p>ابعتلي على واتساب واقولّي النشاط والمنيو أو الخدمات، وأرد عليك بخطة وشكل مبدئي.</p></div>
+    <div><h2>عايز غرفة في the home؟</h2><p>ابعتلي على واتساب واقولّي النشاط والمنيو أو الخدمات، وأرد عليك بخطة وشكل مبدئي.</p></div>
     <div class="row"><a class="btn wa" href="https://wa.me/201067763081" target="_blank" rel="noopener">واتساب: 01067763081</a><a class="btn" href="tel:+201067763081">اتصال</a></div>
    </div>
   </div>
@@ -170,14 +214,17 @@ footer a:hover{opacity:1;color:#e6c07a}
  <div class="wrap">
   <div class="cols">
    <div>
-    <div class="brand" style="color:#fff"><i>th</i><span>the home<small style="color:#9aa8b5">عمرو محمد عبد الرحيم · تصميم وتطوير مواقع</small></span></div>
-    <p style="font-size:13px;color:#9aa8b5;margin-top:12px;max-width:34ch">بورتفوليو فيه المواقع اللي عملتها. الصفحات المعروضة أمثلة للعرض، واللينكات بتفتح فعلًا.</p>
+    <div class="brand" style="color:#fff">
+     <span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 31 32 14l20 17" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 31v20h26V31" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="28" y="38" width="8" height="13" fill="#e6c07a"/></svg></span>
+     <span>the home<small style="color:#9aa8b5">عمرو محمد عبد الرحيم · تصميم وتطوير مواقع</small></span>
+    </div>
+    <p style="font-size:13px;color:#9aa8b5;margin-top:12px;max-width:34ch">بيت المواقع: الغرف المعروضة أمثلة للعرض، واللينكات بتفتح فعلًا.</p>
    </div>
-   <div><h5>المواقع</h5><a href="#sites">كل المواقع</a><a href="https://maroteramega.github.io/nawaa/" target="_blank" rel="noopener">نواة</a><a href="https://maroteramega.github.io/story-cin-m4v9zp/" target="_blank" rel="noopener">STORY</a><a href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener">صيدلية النور</a><a href="https://emprator-eg.github.io/emperator/" target="_blank" rel="noopener">إمبراطور</a></div>
+   <div><h5>الغرف</h5><a href="#rooms">كل الغرف</a><a href="https://maroteramega.github.io/nawaa/" target="_blank" rel="noopener">نواة</a><a href="https://maroteramega.github.io/story-cin-m4v9zp/" target="_blank" rel="noopener">STORY</a><a href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener">صيدلية النور</a><a href="https://emprator-eg.github.io/emperator/" target="_blank" rel="noopener">إمبراطور</a></div>
    <div><h5>تواصل</h5><a href="https://wa.me/201067763081" target="_blank" rel="noopener">واتساب: 01067763081</a><a href="tel:+201067763081">اتصال</a><a href="#contact">اطلب موقع</a></div>
   </div>
   <div class="credit">تصميم وتطوير: <b>عمرو محمد عبد الرحيم</b> · <a href="https://wa.me/201067763081" target="_blank" rel="noopener">01067763081</a></div>
-  <div class="cp">© 2026 عمرو محمد عبد الرحيم — جميع الحقوق محفوظة · نموذج تجريبي (Demo)</div>
+  <div class="cp">© 2026 عمرو محمد عبد الرحيم — جميع الحقوق محفوظة · the home (نموذج تجريبي)</div>
  </div>
 </footer>
 
