@@ -418,7 +418,7 @@ function openReserve(p){
     if(!shot){toast("ارفعي صورة التحويل الأول");return}
     var id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     var rec={ts:Date.now(),status:"new",name:n,phone:ph,product:p.name,productId:p.id,size:sel.size,color:sel.color,deposit:dep,price:money(p.price)==null?"":money(p.price),shot:shot};
-    var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"\n\nصورة التحويل مرفقة.";
+    var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"";
     var key="";try{var ar=new Uint8Array(20);crypto.getRandomValues(ar);key=Array.prototype.map.call(ar,function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}catch(e){key=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,32)}
     var link=location.origin+location.pathname.replace(/\/[abc]\/?$/,"/")+"s/#"+key;
     rec.shotKey=key;
