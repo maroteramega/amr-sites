@@ -132,6 +132,7 @@ main{max-width:1180px;margin:auto;padding:0 16px 40px;position:relative;z-index:
 .cb .p{color:var(--ac);font-weight:900;font-size:16px}
 .cb .p.na{color:var(--mut);font-weight:600;font-size:13px}
 .cb .o{color:var(--mut);font-size:13px;text-decoration:line-through}
+.cd{font-size:11px;color:var(--mut);letter-spacing:.1em;direction:ltr;text-align:right;font-weight:700;margin-top:1px}
 .empty{color:var(--mut);padding:18px 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:150;opacity:0;visibility:hidden;transition:.3s;display:flex;align-items:flex-end;justify-content:center}
 .ov.on{opacity:1;visibility:visible}
@@ -326,7 +327,7 @@ function cardHtml(p,i){
   var pr=money(p.price),old=money(p.old),out=p.badge==="out",sale=old!=null&&pr!=null&&old>pr;
   return "<div class='card"+(out?" isout":"")+"' data-id='"+esc(p.id)+"' style='--d:"+(((i||0)%4)*.08)+"s'><div class='ph' data-img='"+esc(p.id)+"'><span class='y'>Y</span><div class='tags'>"+
    (p.badge==="new"?"<span class='tag new'>جديد</span>":"")+(sale?"<span class='tag sale'>خصم "+Math.round((old-pr)*100/old)+"%</span>":"")+(out?"<span class='tag out'>خلص</span>":"")+"</div>"+
-   "<button class='hrt"+(FAV[p.id]?" on":"")+"' data-id='"+esc(p.id)+"' aria-label='مفضلة'>"+HEART+"</button></div><div class='cb'><p class='n'>"+esc(p.name)+"</p><div class='pr'>"+
+   "<button class='hrt"+(FAV[p.id]?" on":"")+"' data-id='"+esc(p.id)+"' aria-label='مفضلة'>"+HEART+"</button></div><div class='cb'><p class='n'>"+esc(p.name)+"</p>"+(p.code?"<div class='cd'>"+esc(p.code)+"</div>":"")+"<div class='pr'>"+
    (pr==null?"<span class='p na'>السعر قريبًا</span>":"<span class='p'>"+pr+" جنيه</span>"+(sale?"<span class='o'>"+old+"</span>":""))+"</div></div></div>";
 }
 function setImg(el,src){if(!src)return;var im=el.querySelector("img");if(!im){im=document.createElement("img");im.alt="";im.decoding="async";el.insertBefore(im,el.firstChild)}
@@ -350,7 +351,7 @@ function openProd(id){
   var p=S.products[id];if(!p)return;p.id=id;
   sel={id:id,size:(p.sizes||[])[0]||"",color:(p.colors||[])[0]||"",qty:1};
   var out=p.badge==="out",pr=money(p.price),old=money(p.old),sale=old!=null&&pr!=null&&old>pr;
-  $("#shP").innerHTML="<button class='x' id='xp'>×</button><div class='ph big' data-img='"+esc(id)+"'><span class='y'>Y</span><div class='tags'>"+(p.badge==="new"?"<span class='tag new'>جديد</span>":"")+(sale?"<span class='tag sale'>خصم "+Math.round((old-pr)*100/old)+"%</span>":"")+(out?"<span class='tag out'>خلص</span>":"")+"</div><button class='hrt"+(FAV[id]?" on":"")+"' id='hp' aria-label='مفضلة'>"+HEART+"</button></div><h3>"+esc(p.name)+"</h3>"+
+  $("#shP").innerHTML="<button class='x' id='xp'>×</button><div class='ph big' data-img='"+esc(id)+"'><span class='y'>Y</span><div class='tags'>"+(p.badge==="new"?"<span class='tag new'>جديد</span>":"")+(sale?"<span class='tag sale'>خصم "+Math.round((old-pr)*100/old)+"%</span>":"")+(out?"<span class='tag out'>خلص</span>":"")+"</div><button class='hrt"+(FAV[id]?" on":"")+"' id='hp' aria-label='مفضلة'>"+HEART+"</button></div><h3>"+esc(p.name)+"</h3>"+(p.code?"<div class='cd' style='text-align:start;font-size:13px'>كود القطعة: "+esc(p.code)+"</div>":"")+
    "<div style='display:flex;align-items:baseline;gap:10px'>"+(pr==null?"<span class='note'>السعر قريبًا</span>":"<span style='color:var(--ac);font-weight:900;font-size:22px'>"+pr+" جنيه</span>"+(sale?"<span style='color:var(--mut);text-decoration:line-through'>"+old+"</span>":""))+"</div>"+
    (out?"<div class='box'>القطعة دي خلصت حاليًا.</div>":
    "<div class='lbl'>المقاس</div><div class='opts' id='oz'>"+(p.sizes||[]).map(function(s,i){return "<button class='opt"+(i?"":" on")+"' data-v='"+esc(s)+"'>"+esc(s)+"</button>"}).join("")+"</div>"+
@@ -368,7 +369,7 @@ function openProd(id){
 }
 function addCart(p){
   var k=p.id+"|"+sel.size+"|"+sel.color,f=cart.filter(function(c){return c.k===k})[0];
-  if(f)f.q++;else cart.push({k:k,id:p.id,name:p.name,size:sel.size,color:sel.color,price:money(p.price),q:1});
+  if(f)f.q++;else cart.push({k:k,id:p.id,code:p.code||"",name:p.name,size:sel.size,color:sel.color,price:money(p.price),q:1});
   cartUi();
 }
 function cartUi(){var n=cart.reduce(function(a,c){return a+c.q},0),b=$("#cartN");b.textContent=n;b.classList.toggle("on",n>0)}
@@ -378,7 +379,7 @@ function openCart(){
   var h="<button class='xs' id='xc'>×</button><h3>سلتك</h3>";
   if(!cart.length){h+="<div class='empty'>السلة فاضية.</div>"}
   else{
-    h+=cart.map(function(c,i){return "<div class='ci'><div class='ph th' data-img='"+esc(c.id)+"'></div><div class='t'><b>"+esc(c.name)+"</b><span>مقاس "+esc(c.size)+" · "+esc(c.color)+(c.price==null?"":" · "+c.price+" جنيه")+"</span></div><div class='qty'><button data-d='-1' data-i='"+i+"'>−</button><span>"+c.q+"</span><button data-d='1' data-i='"+i+"'>+</button></div></div>"}).join("");
+    h+=cart.map(function(c,i){return "<div class='ci'><div class='ph th' data-img='"+esc(c.id)+"'></div><div class='t'><b>"+esc(c.name)+"</b><span>"+(c.code?esc(c.code)+" · ":"")+"مقاس "+esc(c.size)+" · "+esc(c.color)+(c.price==null?"":" · "+c.price+" جنيه")+"</span></div><div class='qty'><button data-d='-1' data-i='"+i+"'>−</button><span>"+c.q+"</span><button data-d='1' data-i='"+i+"'>+</button></div></div>"}).join("");
     var T=total();
     h+="<div class='tot'><span>الإجمالي</span><span>"+(T.t===0&&T.miss?"يتأكد مع المحل":T.t+" جنيه"+(T.miss?" +":""))+"</span></div>"+(T.miss?"<div class='note'>فيه قطع سعرها هيتأكد مع المحل.</div>":"")+
      "<div class='lbl'>بيانات الطلب</div><input id='on' placeholder='الاسم'><input id='op' placeholder='رقم الموبايل' inputmode='tel'><textarea id='oa' rows='2' placeholder='العنوان بالتفصيل'></textarea>"+
@@ -393,7 +394,7 @@ function openCart(){
 function sendOrder(){
   var n=$("#on").value.trim(),p=$("#op").value.trim(),a=$("#oa").value.trim();
   if(!n||!p||!a){toast("اكتبي الاسم والموبايل والعنوان");return}
-  var T=total(),m="طلب جديد من موقع YOBE\n\n"+cart.map(function(c){return "• "+c.name+" | مقاس "+c.size+" | لون "+c.color+" | عدد "+c.q+(c.price==null?"":" | "+c.price*c.q+" جنيه")}).join("\n")+
+  var T=total(),m="طلب جديد من موقع YOBE\n\n"+cart.map(function(c){return "• "+(c.code?"["+c.code+"] ":"")+c.name+" | مقاس "+c.size+" | لون "+c.color+" | عدد "+c.q+(c.price==null?"":" | "+c.price*c.q+" جنيه")}).join("\n")+
    "\n\nالإجمالي: "+(T.t===0&&T.miss?"السعر يتأكد مع المحل":T.t+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":""))+"\n\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
   window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank");
 }
@@ -418,7 +419,7 @@ function openReserve(p){
     if(!shot){toast("ارفعي صورة التحويل الأول");return}
     var AL="23456789ABCDEFGHJKMNPQRSTUVWXYZ",mk=function(){var o="YB-";for(var q=0;q<4;q++)o+=AL.charAt(Math.floor(Math.random()*AL.length));return o},id=mk();
     var rec={ts:Date.now(),status:"new",name:n,phone:ph,product:p.name,productId:p.id,size:sel.size,color:sel.color,deposit:dep,price:money(p.price)==null?"":money(p.price),shot:shot};
-    var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"";
+    var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+(p.code?" (كود "+p.code+")":"")+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"";
     var key="";try{var ar=new Uint8Array(20);crypto.getRandomValues(ar);key=Array.prototype.map.call(ar,function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}catch(e){key=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,32)}
     var link=location.origin+location.pathname.replace(/\/[abc]\/?$/,"/")+"s/#"+key;
     rec.shotKey=key;
