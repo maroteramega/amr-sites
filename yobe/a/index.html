@@ -419,23 +419,16 @@ function openReserve(p){
     var id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     var rec={ts:Date.now(),status:"new",name:n,phone:ph,product:p.name,productId:p.id,size:sel.size,color:sel.color,deposit:dep,price:money(p.price)==null?"":money(p.price),shot:shot};
     var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"\n\nصورة التحويل مرفقة.";
-    var save=function(){return db?db.ref("yobe/reservations/"+id).set(rec):Promise.resolve()};
-    var wa=function(){window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank")};
-    var done=function(t){closeOv("#ovR");toast(t)};
-    var file=null;try{file=shotFile}catch(e){}
-    var can=false;try{can=!!(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]}))}catch(e){}
+    var key="";try{var ar=new Uint8Array(20);crypto.getRandomValues(ar);key=Array.prototype.map.call(ar,function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}catch(e){key=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,32)}
+    var link=location.origin+location.pathname.replace(/\/[abc]\/?$/,"/")+"s/#"+key;
+    rec.shotKey=key;
+    msg+="\n\nصورة التحويل:\n"+link;
+    var wa=function(){var w=null;try{w=window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank")}catch(e){}if(!w)location.href="https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg)};
+    window.__lastMsg=msg;
     $("#rsend").disabled=true;
-    if(can){
-      var sp=navigator.share({files:[file],text:msg});
-      var sv=save().catch(function(){});
-      sp.then(function(){sv.then(function(){done("اتبعت. اختاري واتساب المحل")})}).catch(function(err){
-        sv.then(function(){
-          if(err&&err.name==="AbortError"){$("#rsend").disabled=false;$("#rs").textContent="الحجز اتسجل. دوسي إرسال تاني وابعتيه لواتساب المحل مع الصورة";}
-          else{wa();done("افتحي المحادثة وارفقي صورة التحويل")}
-        })});
-    }else{
-      save().catch(function(){}).then(function(){wa();done("اتفتح واتساب المحل. ارفقي صورة التحويل في المحادثة")});
-    }
+    var jobs=[];
+    if(db){jobs.push(db.ref("yobe/shots/"+key).set(shot));jobs.push(db.ref("yobe/reservations/"+id).set(rec))}
+    Promise.all(jobs).then(function(){wa();closeOv("#ovR");toast("اتبعت لواتساب المحل مع لينك صورة التحويل")}).catch(function(){$("#rsend").disabled=false;toast("حصلت مشكلة في رفع الصورة، جرّبي تاني")});
   };
 }
 function applyRemote(v){
