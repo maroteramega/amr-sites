@@ -232,7 +232,7 @@ function openCart(){
   else{
     h+=cart.map(function(c,i){return "<div class='ci'><div class='t'><b>"+esc(c.name)+"</b><span>مقاس "+esc(c.size)+" · "+esc(c.color)+(c.price==null?"":" · "+c.price+" جنيه")+"</span></div><div class='qty'><button data-d='-1' data-i='"+i+"'>−</button><span>"+c.q+"</span><button data-d='1' data-i='"+i+"'>+</button></div></div>"}).join("");
     var T=total();
-    h+="<div class='tot'><span>الإجمالي</span><span>"+T.t+" جنيه"+(T.miss?" +":"")+"</span></div>"+(T.miss?"<div class='note'>فيه قطع سعرها هيتأكد مع المحل.</div>":"")+
+    h+="<div class='tot'><span>الإجمالي</span><span>"+(T.t===0&&T.miss?"يتأكد مع المحل":T.t+" جنيه"+(T.miss?" +":""))+"</span>"</div>"+(T.miss?"<div class='note'>فيه قطع سعرها هيتأكد مع المحل.</div>":"")+
      "<div class='lbl'>بيانات الطلب</div><input id='on' placeholder='الاسم'><input id='op' placeholder='رقم الموبايل' inputmode='tel'><textarea id='oa' rows='2' placeholder='العنوان بالتفصيل'></textarea>"+
      "<button class='btn' style='width:100%' id='send'>اطلبي دلوقتي على واتساب</button>";
   }
@@ -246,7 +246,7 @@ function sendOrder(){
   var n=$("#on").value.trim(),p=$("#op").value.trim(),a=$("#oa").value.trim();
   if(!n||!p||!a){toast("اكتبي الاسم والموبايل والعنوان");return}
   var T=total(),m="طلب جديد من موقع YOBE\n\n"+cart.map(function(c){return "• "+c.name+" | مقاس "+c.size+" | لون "+c.color+" | عدد "+c.q+(c.price==null?"":" | "+c.price*c.q+" جنيه")}).join("\n")+
-   "\n\nالإجمالي: "+T.t+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":"")+"\n\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
+   "\n\nالإجمالي: "+(T.t===0&&T.miss?"السعر يتأكد مع المحل":T.t+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":""))+"\n\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
   window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank");
 }
 /* reserve */
