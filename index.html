@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>the home — عمرو محمد عبد الرحيم</title>
-<meta name="description" content="the home: بيت فيه المواقع اللي صممتها. نواة، STORY، صيدلية النور، أبو حمزة، الأكّيل، وإمبراطور — كل موقع في غرفة، وكل غرفة بتفتح على لينكها.">
+<meta name="description" content="the home: بيت فيه المواقع اللي صممتها. نواة، STORY، صيدلية النور، أبو حمزة، والأكّيل — كل موقع في غرفة، وكل غرفة بتفتح على لينكها.">
 <meta name="theme-color" content="#0a0d0b">
 <meta name="robots" content="noarchive,noimageindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f9d63'/%3E%3Cpath d='M14 30 32 15l18 15' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 30v18h24V30' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='28' y='36' width='8' height='12' fill='%230a0d0b'/%3E%3C/svg%3E">
@@ -52,7 +52,9 @@ nav a:hover{color:var(--acc2)}
 .house .roof{height:74px;background:linear-gradient(180deg,#18764a,#0b3322);clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 -6px -14px}
 .house .body{background:#0e1411;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;box-shadow:var(--sh2);position:relative}
 .house .body::after{content:"";position:absolute;inset:auto 0 -10px 0;height:10px;margin:0 34px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent)}
-.windows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.windows{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.win{grid-column:span 2}
+.win:nth-child(4){grid-column:2/span 2}
 .win{position:relative;border-radius:12px;padding:12px;min-height:80px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;transition:.2s;border:3px solid rgba(255,255,255,.92);box-shadow:0 6px 18px -12px rgba(0,0,0,.7)}
 .win:hover{transform:translateY(-3px)}
 .win b{font-size:13px;font-weight:900;letter-spacing:.2px}
@@ -146,11 +148,10 @@ footer .brand .mark{background:rgba(255,255,255,.07)}
       <a class="win w3" href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener"><span><b>النور</b></span><span><small>صيدلية</small></span></a>
       <a class="win w4" href="https://maroteramega.github.io/abuhamza/" target="_blank" rel="noopener"><span><b>أبو حمزة</b></span><span><small>فول وفلافل</small></span></a>
       <a class="win w5" href="https://maroteramega.github.io/majnoon/" target="_blank" rel="noopener"><span><b>الأكّيل</b></span><span><small>كشري وطواجن</small></span></a>
-      <a class="win w6" href="https://emprator-eg.github.io/emperator/" target="_blank" rel="noopener"><span><b>إمبراطور</b></span><span><small>محمي</small></span></a>
      </div>
      <div class="door"><i></i></div>
     </div>
-    <div class="cap">٦ غرف · كل واحدة موقع كامل</div>
+    <div class="cap">٥ غرف · كل واحدة موقع كامل</div>
    </div>
   </div>
  </section>
@@ -192,12 +193,6 @@ footer .brand .mark{background:rgba(255,255,255,.07)}
       <div class="meta"><span class="chip">مطعم · طلب أونلاين</span><a class="open" href="https://maroteramega.github.io/majnoon/" target="_blank" rel="noopener">افتح الموقع ↗</a></div></div>
     </article>
 
-    <article class="card">
-     <div class="shot"><span class="room">غرفة 06</span><span class="tag">موقع محمي</span><div class="lock"><div><b>محمي بكلمة سر</b><span>اضغط لفتح صفحة الدخول</span></div></div></div>
-     <div class="body"><h3>إمبراطور</h3><p>موقع محمي بكلمة سر لصاحبه: بيفتح على بوابة دخول، والمحتوى مقصور على اللي معاه الصلاحية.</p>
-      <div class="meta"><span class="chip">محمي</span><a class="open" href="https://emprator-eg.github.io/emperator/" target="_blank" rel="noopener">افتح الموقع ↗</a></div></div>
-    </article>
-
    </div>
   </div>
  </section>
@@ -235,7 +230,7 @@ footer .brand .mark{background:rgba(255,255,255,.07)}
     </div>
     <p style="font-size:13px;color:#9aa8b5;margin-top:12px;max-width:34ch">بيت المواقع: كل غرفة موقع كامل من تصميمي، والضغط عليها بيفتح الموقع نفسه في تاب جديد.</p>
    </div>
-   <div><h5>الغرف</h5><a href="#rooms">كل الغرف</a><a href="https://maroteramega.github.io/nawaa/" target="_blank" rel="noopener">نواة</a><a href="https://maroteramega.github.io/story-cin-m4v9zp/" target="_blank" rel="noopener">STORY</a><a href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener">صيدلية النور</a><a href="https://maroteramega.github.io/abuhamza/" target="_blank" rel="noopener">أبو حمزة</a><a href="https://maroteramega.github.io/majnoon/" target="_blank" rel="noopener">الأكّيل</a><a href="https://emprator-eg.github.io/emperator/" target="_blank" rel="noopener">إمبراطور</a></div>
+   <div><h5>الغرف</h5><a href="#rooms">كل الغرف</a><a href="https://maroteramega.github.io/nawaa/" target="_blank" rel="noopener">نواة</a><a href="https://maroteramega.github.io/story-cin-m4v9zp/" target="_blank" rel="noopener">STORY</a><a href="https://maroteramega.github.io/pharmacy-nour/" target="_blank" rel="noopener">صيدلية النور</a><a href="https://maroteramega.github.io/abuhamza/" target="_blank" rel="noopener">أبو حمزة</a><a href="https://maroteramega.github.io/majnoon/" target="_blank" rel="noopener">الأكّيل</a></div>
    <div><h5>تواصل</h5><a href="https://wa.me/201067763081" target="_blank" rel="noopener">واتساب: 01067763081</a><a href="tel:+201067763081">اتصال</a><a href="#contact">اطلب موقع</a></div>
   </div>
   <div class="credit">تصميم وتطوير: <b>عمرو محمد عبد الرحيم</b> · <a href="https://wa.me/201067763081" target="_blank" rel="noopener">01067763081</a></div>
