@@ -399,7 +399,7 @@ function sendOrder(){
 }
 function compress(file,max,q){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.src=r.result};r.readAsDataURL(file)})}
 function openReserve(p){
-  var dep=50,shot="";
+  var dep=50,shot="",shotFile=null;
   $("#shR").innerHTML="<button class='xs' id='xr'>×</button><h3>حجز بعربون</h3><div class='note'>"+esc(p.name)+" · مقاس "+esc(sel.size)+" · "+esc(sel.color)+"</div>"+
    "<div class='lbl'>قيمة العربون</div><div class='opts' id='od'><button class='opt on' data-v='50'>50 جنيه</button><button class='opt' data-v='100'>100 جنيه</button></div>"+
    "<div class='box'>حوّلي العربون على أي طريقة:<div style='margin-top:8px'>فودافون كاش: <b>"+PAY.voda+"</b><button class='cp' id='cpv'>نسخ</button></div><div style='margin-top:8px'>انستا باي على نفس الرقم: <b>"+PAY.voda+"</b></div></div>"+
@@ -411,16 +411,31 @@ function openReserve(p){
   $("#xr").onclick=function(){closeOv("#ovR")};
   var box=$("#od");$$(".opt",box).forEach(function(b){b.onclick=function(){$$(".opt",box).forEach(function(x){x.classList.remove("on")});b.classList.add("on");dep=+b.dataset.v}});
   $("#cpv").onclick=function(){try{navigator.clipboard.writeText(PAY.voda);toast("اتنسخ الرقم")}catch(e){}};
-  $("#rf").onchange=function(){var f=this.files[0];if(!f)return;$("#rs").textContent="بيجهّز الصورة...";compress(f,900,.7).then(function(d){shot=d;$("#rs").textContent="الصورة جاهزة ✓"}).catch(function(){$("#rs").textContent="الصورة مش مقروءة، جرّبي صورة تانية"})};
+  $("#rf").onchange=function(){var f=this.files[0];if(!f)return;$("#rs").textContent="بيجهّز الصورة...";compress(f,900,.7).then(function(d){shot=d;try{var bs=atob(d.split(",")[1]),u=new Uint8Array(bs.length);for(var q=0;q<bs.length;q++)u[q]=bs.charCodeAt(q);shotFile=new File([u],"transfer.jpg",{type:"image/jpeg"})}catch(e){shotFile=null}$("#rs").textContent="الصورة جاهزة ✓"}).catch(function(){$("#rs").textContent="الصورة مش مقروءة، جرّبي صورة تانية"})};
   $("#rsend").onclick=function(){
     var n=$("#rn").value.trim(),ph=$("#rp").value.trim();
     if(!n||!ph){toast("اكتبي الاسم والموبايل");return}
     if(!shot){toast("ارفعي صورة التحويل الأول");return}
     var id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     var rec={ts:Date.now(),status:"new",name:n,phone:ph,product:p.name,productId:p.id,size:sel.size,color:sel.color,deposit:dep,price:money(p.price)==null?"":money(p.price),shot:shot};
-    var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"\n\nهبعت صورة التحويل هنا في المحادثة.";
-    var go=function(){window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank");closeOv("#ovR");toast("اتبعت. ارفقي صورة التحويل في الواتساب")};
-    if(db){$("#rsend").disabled=true;db.ref("yobe/reservations/"+id).set(rec).then(go).catch(function(){$("#rsend").disabled=false;go()})}else go();
+    var msg="حجز جديد بعربون من موقع YOBE\n\nالقطعة: "+p.name+"\nالمقاس: "+sel.size+"\nاللون: "+sel.color+"\nالعربون: "+dep+" جنيه\n\nالاسم: "+n+"\nالموبايل: "+ph+"\nكود الحجز: "+id+"\n\nصورة التحويل مرفقة.";
+    var save=function(){return db?db.ref("yobe/reservations/"+id).set(rec):Promise.resolve()};
+    var wa=function(){window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank")};
+    var done=function(t){closeOv("#ovR");toast(t)};
+    var file=null;try{file=shotFile}catch(e){}
+    var can=false;try{can=!!(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]}))}catch(e){}
+    $("#rsend").disabled=true;
+    if(can){
+      var sp=navigator.share({files:[file],text:msg});
+      var sv=save().catch(function(){});
+      sp.then(function(){sv.then(function(){done("اتبعت. اختاري واتساب المحل")})}).catch(function(err){
+        sv.then(function(){
+          if(err&&err.name==="AbortError"){$("#rsend").disabled=false;$("#rs").textContent="الحجز اتسجل. دوسي إرسال تاني وابعتيه لواتساب المحل مع الصورة";}
+          else{wa();done("افتحي المحادثة وارفقي صورة التحويل")}
+        })});
+    }else{
+      save().catch(function(){}).then(function(){wa();done("اتفتح واتساب المحل. ارفقي صورة التحويل في المحادثة")});
+    }
   };
 }
 function applyRemote(v){
