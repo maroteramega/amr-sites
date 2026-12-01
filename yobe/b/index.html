@@ -263,7 +263,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:2
 <script>
 "use strict";
 var SHOP_WA="201119768598";
-var PAY={insta:"https://ipn.eg/S/sayedawed1234/instapay/7ZLODd",voda:"01112558000"};
+var PAY={voda:"01067763081"};
 var DEFAULT_TERMS="العربون بيثبّت الحجز وبيتخصم من سعر القطعة. الحجز بيتأكد بعد ما المحل يتأكد إن التحويل وصل، وهيوصلك رد على واتساب.";
 var DEF_SECS=[["jackets","جواكت"],["puffer","بافر"],["sweats","سويتشرتات"],["jeans","جينز"],["pants","بناطيل"],["bodies","باديهات"],["tracks","ترنجات"],["shirts","شيميزات"],["shoes","شوزات"],["bags","شنط"],["blouses","بلوزات"]];
 var SINGLE={jackets:"جاكت",puffer:"بافر",sweats:"سويتشرت",jeans:"جينز",pants:"بنطلون",bodies:"بادي",tracks:"ترنج",shirts:"شيميز",shoes:"شوز",bags:"شنطة",blouses:"بلوزة"};
@@ -402,7 +402,7 @@ function openReserve(p){
   var dep=50,shot="";
   $("#shR").innerHTML="<button class='xs' id='xr'>×</button><h3>حجز بعربون</h3><div class='note'>"+esc(p.name)+" · مقاس "+esc(sel.size)+" · "+esc(sel.color)+"</div>"+
    "<div class='lbl'>قيمة العربون</div><div class='opts' id='od'><button class='opt on' data-v='50'>50 جنيه</button><button class='opt' data-v='100'>100 جنيه</button></div>"+
-   "<div class='box'>حوّلي العربون على أي طريقة:<div style='margin-top:8px'>فودافون كاش: <b>"+PAY.voda+"</b><button class='cp' id='cpv'>نسخ</button></div><div style='margin-top:8px'><a class='btn ghost' style='padding:6px 14px;font-size:14px' href='"+PAY.insta+"' target='_blank' rel='noopener'>تحويل انستا باي</a></div></div>"+
+   "<div class='box'>حوّلي العربون على أي طريقة:<div style='margin-top:8px'>فودافون كاش: <b>"+PAY.voda+"</b><button class='cp' id='cpv'>نسخ</button></div><div style='margin-top:8px'>انستا باي على نفس الرقم: <b>"+PAY.voda+"</b></div></div>"+
    "<div class='box note'>"+esc(S.terms||DEFAULT_TERMS)+"</div>"+
    "<input id='rn' placeholder='الاسم'><input id='rp' placeholder='رقم الموبايل' inputmode='tel'>"+
    "<div class='lbl'>صورة التحويل</div><input id='rf' type='file' accept='image/*'><div class='note' id='rs'></div>"+
