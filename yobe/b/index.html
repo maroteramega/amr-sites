@@ -464,7 +464,7 @@ function renderShare(){
   box.hidden=false;
   box.innerHTML="<h3>"+(ok?"كود الخصم اتفتح":"افتحي كود خصم "+off)+"</h3>"+
    (ok?"<p>استخدميه في السلة وهيتخصم "+off+" من الطلب.</p><div class='cdbox'><b id='dcode'>"+esc(SH.code)+"</b><button class='btn ghost' id='dcp' style='padding:8px 16px'>نسخ</button></div>"
-      :"<p>شاركي لينكك الخاص مع "+need+" صحاب، وأول ما "+need+" ناس مختلفين يفتحوه الكود بيظهر هنا.</p><div class='dots'>"+dots+"<span>"+n+" من "+need+"</span></div><div class='ctas'><button class='btn' id='dsh'>شاركي اللينك</button><button class='btn ghost' id='dcl'>انسخي اللينك</button></div><p style='font-size:12px'>كل مرة بتدوسي بيتعمل لينك جديد. اللينك بيتحسب لما حد غيرك يفتحه.</p>");
+      :"<p>شاركي لينكك الخاص مع "+need+" صحاب، وأول ما "+need+" أفراد مختلفين يفتحوه الكود بيظهر هنا.</p><div class='dots'>"+dots+"<span>"+n+" من "+need+"</span></div><div class='ctas'><button class='btn' id='dsh'>شاركي اللينك</button><button class='btn ghost' id='dcl'>انسخي اللينك</button></div><p style='font-size:12px'>كل مرة بتدوسي بيتعمل لينك جديد. اللينك بيتحسب لما حد غيرك يفتحه.</p>");
   var cp=$("#dcp");if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(SH.code);toast("اتنسخ الكود")}catch(e){}};
   var sh=$("#dsh");if(sh)sh.onclick=function(){var u=newLink();if(!u)return;var d={title:"YOBE",text:"شوفي YOBE، أزياء حريمي حلوة:",url:u};if(navigator.share){navigator.share(d).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(d.text+"\n"+u),"_blank")}};
   var cl=$("#dcl");if(cl)cl.onclick=function(){var u=newLink();if(!u)return;try{navigator.clipboard.writeText(u);toast("اتنسخ لينك جديد")}catch(e){prompt("انسخي اللينك",u)}};
