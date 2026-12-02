@@ -379,7 +379,7 @@ function openFav(){
   var c=$("#fclr");if(c)c.onclick=function(){if(!confirm("تمسحي كل القائمة؟"))return;Object.keys(FAV).forEach(function(k){delete FAV[k]});saveFav();$$(".hrt").forEach(function(b){b.classList.remove("on")});openFav()};
 }
 function openProd(id){
-  var p=S.products[id];if(!p)return;p.id=id;
+  var p=S.products[id];if(!p)return;p.id=id;delete SUGG[id];
   sel={id:id,size:(p.sizes||[])[0]||"",color:(p.colors||[])[0]||"",qty:1};
   var out=p.badge==="out",pr=money(p.price),old=money(p.old),sale=old!=null&&pr!=null&&old>pr;
   $("#shP").innerHTML="<button class='x' id='xp'>×</button><div class='ph big' data-img='"+esc(id)+"'><span class='y'>Y</span><div class='tags'>"+(p.badge==="new"?"<span class='tag new'>جديد</span>":"")+(sale?"<span class='tag sale'>خصم "+Math.round((old-pr)*100/old)+"%</span>":"")+(out?"<span class='tag out'>خلص</span>":"")+"</div><button class='hrt"+(FAV[id]?" on":"")+"' id='hp' aria-label='مفضلة'>"+HEART+"</button></div><h3>"+esc(p.name)+"</h3>"+(p.code?"<div class='cd' style='text-align:start;font-size:13px'>كود القطعة: <bdi dir='ltr'>"+esc(p.code)+"</bdi></div>":"")+
@@ -413,12 +413,11 @@ function openCart(){
   else{
     h+=cart.map(function(c,i){return "<div class='ci'><div class='ph th' data-img='"+esc(c.id)+"'></div><div class='t'><b>"+esc(c.name)+"</b><span>"+(c.code?esc(c.code)+" · ":"")+"مقاس "+esc(c.size)+" · "+esc(c.color)+(c.price==null?"":" · "+c.price+" جنيه")+"</span></div><div class='qty'><button data-d='-1' data-i='"+i+"'>−</button><span>"+c.q+"</span><button data-d='1' data-i='"+i+"'>+</button></div></div>"}).join("");
     var T=total();
-    var dsc=discAmt(T.t),bd=bundDisc(),wv=whLive(),wd=wv&&USEW&&WH.prize!=="ship"?Math.round(T.t*(+WH.prize)/100):0,best=Math.max(dsc,wd),fin=T.t-bd-best;
+    var dsc=discAmt(T.t),bd=bundDisc(),wv=whLive(),wd=wv&&USEW&&WH.prize!=="ship"?Math.round(T.t*(+WH.prize)/100):0,fin=T.t-bd-dsc-wd;
     if(DISC&&(!SH||!SH.on||SH.code.toUpperCase()!==DISC.code))DISC=null;
-    var wA=whLive()&&USEW;h+=((SH&&SH.on&&SH.code)||whLive()?"<div class='lbl'>كود خصم</div><div class='cdbox'><input id='dc' placeholder='اكتبي الكود' style='flex:1;margin:0;direction:ltr' value='"+(DISC?esc(DISC.code):(wA?esc(WH.code):""))+"'><button class='btn ghost' id='dca' style='padding:11px 18px'>"+(DISC||wA?"اتطبّق ✓":"تطبيق")+"</button></div>":"")+
-     (wv?"<div class='cdbox' style='justify-content:space-between;margin-top:10px'><span style='font-size:14px'>🎁 جايزة العجلة: "+whLabel(WH.prize)+"</span><button class='btn ghost' id='wtg' style='padding:8px 16px'>"+(USEW?"اتطبّقت ✓":"استخدميها")+"</button></div>":"")+
+    var wA=whLive()&&USEW,av=[];if(whLive()&&!USEW)av.push(whLabel(WH.prize));if(SH&&SH.on&&SH.code&&unlocked()&&!DISC)av.push((SH.type==="pct"?"خصم "+SH.amount+"%":"خصم "+SH.amount+" جنيه")+" لأنك شاركتي اللينك");var avN=av.length?"<div class='note' style='margin:6px 0 4px'>ملحوظة: عندك "+av.join(" و")+". اكتبي الكود واضغطي تطبيق.</div>":"";h+=((SH&&SH.on&&SH.code)||whLive()?"<div class='lbl'>كود خصم</div><div class='cdbox'><input id='dc' placeholder='اكتبي الكود' style='flex:1;margin:0;direction:ltr' value=''><button class='btn ghost' id='dca' style='padding:11px 18px'>تطبيق</button></div>"+(DISC||wA?"<div class='note' style='margin:6px 0 0;color:var(--ac)'>"+(DISC?"✓ كود الخصم متطبّق ("+esc(DISC.code)+")":"")+(DISC&&wA?" · ":"")+(wA?"✓ كود العجلة متطبّق ("+esc(WH.code)+")":"")+"</div>":"")+avN:"")+
      (bd?"<div class='tot' style='font-size:15px;margin:8px 0 0'><span>خصم الطقم</span><span>- "+bd+" جنيه</span></div>":"")+
-     (best?"<div class='tot' style='font-size:15px;margin:8px 0 0'><span>"+(wd>dsc?"خصم العجلة":"خصم")+"</span><span>- "+best+" جنيه</span></div>":"")+
+     (dsc?"<div class='tot' style='font-size:15px;margin:8px 0 0'><span>خصم المشاركة</span><span>- "+dsc+" جنيه</span></div>":"")+(wd?"<div class='tot' style='font-size:15px;margin:8px 0 0'><span>خصم العجلة</span><span>- "+wd+" جنيه</span></div>":"")+
      (wv&&USEW&&WH.prize==="ship"?"<div class='tot' style='font-size:15px;margin:8px 0 0'><span>الشحن</span><span>مجاني ✓</span></div>":"")+
      "<div class='tot'><span>الإجمالي</span><span>"+(T.t===0&&T.miss?"يتأكد مع المحل":fin+" جنيه"+(T.miss?" +":""))+"</span></div>"+(T.miss?"<div class='note'>فيه قطع سعرها هيتأكد مع المحل.</div>":"")+
      "<div class='lbl'>بيانات الطلب</div><input id='on' placeholder='الاسم'><input id='op' placeholder='رقم الموبايل' inputmode='tel'><textarea id='oa' rows='2' placeholder='العنوان بالتفصيل'></textarea>"+
@@ -429,14 +428,13 @@ function openCart(){
   $$("#shC .ph[data-img]").forEach(function(el){loadImg(el.dataset.img,el)});
   $$("#shC .qty button").forEach(function(b){b.onclick=function(){var c=cart[+b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.i,1);cartUi();openCart()}});
   var s=$("#send");if(s)s.onclick=sendOrder;
-  var wt=$("#wtg");if(wt)wt.onclick=function(){USEW=!USEW;openCart()};
-  var da=$("#dca");if(da)da.onclick=function(){var v=($("#dc").value||"").trim().toUpperCase();if(v&&whLive()&&v===WH.code.toUpperCase()){USEW=true;toast("اتطبّق خصم العجلة")}else if(SH&&SH.on&&v&&v===SH.code.toUpperCase()){DISC={code:v,type:SH.type,amount:SH.amount};toast("اتطبّق الخصم")}else{DISC=null;toast("الكود مش صحيح")}openCart()};
+    var da=$("#dca");if(da)da.onclick=function(){var v=($("#dc").value||"").trim().toUpperCase();if(v&&whLive()&&v===WH.code.toUpperCase()){USEW=true;toast("اتطبّق كود العجلة")}else if(SH&&SH.on&&v&&v===SH.code.toUpperCase()){DISC={code:v,type:SH.type,amount:SH.amount};toast("اتطبّق كود الخصم")}else{toast("الكود مش صحيح")}openCart()};
 }
 function sendOrder(){
   var n=$("#on").value.trim(),p=$("#op").value.trim(),a=$("#oa").value.trim();
   if(!n||!p||!a){toast("اكتبي الاسم والموبايل والعنوان");return}
   var T=total(),bd=bundDisc(),dc=discAmt(T.t),wv=whLive()&&USEW,wd=wv&&WH.prize!=="ship"?Math.round(T.t*(+WH.prize)/100):0,m="طلب جديد من موقع YOBE\n\n"+cart.map(function(c){return "• "+(c.code?"["+c.code+"] ":"")+c.name+" | مقاس "+c.size+" | لون "+c.color+" | عدد "+c.q+(c.price==null?"":" | "+c.price*c.q+" جنيه")}).join("\n")+
-   "\n\n"+(bd?"خصم الطقم: - "+bd+" جنيه\n":"")+(dc>wd?"كود خصم: "+DISC.code+" (- "+dc+" جنيه)\n":"")+(wd?"كود العجلة: "+WH.code+" ("+whLabel(WH.prize)+") (- "+wd+" جنيه)\n":"")+(wv&&USEW&&WH.prize==="ship"?"كود العجلة: "+WH.code+" (شحن مجاني)\n":"")+"الإجمالي: "+(T.t===0&&T.miss?"السعر يتأكد مع المحل":(T.t-bd-Math.max(dc,wd))+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":""))+"\n\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
+   "\n\n"+(bd?"خصم الطقم: - "+bd+" جنيه\n":"")+(dc?"كود خصم: "+DISC.code+" (- "+dc+" جنيه)\n":"")+(wd?"كود العجلة: "+WH.code+" ("+whLabel(WH.prize)+") (- "+wd+" جنيه)\n":"")+(wv&&USEW&&WH.prize==="ship"?"كود العجلة: "+WH.code+" (شحن مجاني)\n":"")+"الإجمالي: "+(T.t===0&&T.miss?"السعر يتأكد مع المحل":(T.t-bd-dc-wd)+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":""))+"\n\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
   window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank");
   if(wv){WH.used=true;whSave();renderWheelCard()}
 }
@@ -493,7 +491,7 @@ function renderShare(){
   box.innerHTML="<h3>"+(ok?"كود الخصم اتفتح":"افتحي كود خصم "+off)+"</h3>"+
    (ok?"<p>استخدميه في السلة وهيتخصم "+off+" من الطلب.</p><div class='cdbox'><b id='dcode'>"+esc(SH.code)+"</b><button class='btn ghost' id='dcp' style='padding:8px 16px'>نسخ</button></div>"
       :"<p>شاركي لينكك الخاص مع "+need+" صحاب، وأول ما "+need+" أفراد مختلفين يفتحوه الكود بيظهر هنا.</p><div class='dots'>"+dots+"<span>"+n+" من "+need+"</span></div><div class='ctas'><button class='btn' id='dsh'>شاركي اللينك</button><button class='btn ghost' id='dcl'>انسخي اللينك</button></div><p style='font-size:12px'>كل مرة بتدوسي بيتعمل لينك جديد. اللينك بيتحسب لما حد غيرك يفتحه.</p>");
-  var cp=$("#dcp");if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(SH.code);toast("اتنسخ الكود")}catch(e){}};
+  var cp=$("#dcp");if(cp)cp.onclick=function(){copyCode(SH.code,cp)};
   var sh=$("#dsh");if(sh)sh.onclick=function(){var u=newLink();if(!u)return;var d={title:"YOBE",text:"يوبي عامل عروض",url:u};if(navigator.share){navigator.share(d).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(d.text+"\n"+u),"_blank")}};
   var cl=$("#dcl");if(cl)cl.onclick=function(){var u=newLink();if(!u)return;try{navigator.clipboard.writeText(u);toast("اتنسخ لينك جديد")}catch(e){prompt("انسخي اللينك",u)}};
 }
@@ -567,10 +565,22 @@ var ROLE={jackets:"t",puffer:"t",sweats:"t",shirts:"t",blouses:"t",bodies:"t",je
 function roleOf(p){if(ROLE[p.sec])return ROLE[p.sec];var sc=(S.sections||[]).filter(function(x){return x.id===p.sec})[0],n=sc?sc.name:"";
  if(/شوز|جزم|كوتش|حذاء|صندل|بوت/.test(n))return "s";if(/شنط|حقيب/.test(n))return "g";if(/بنطل|جينز|جيب|ترنج|شورت/.test(n))return "b";return "t"}
 function hsh(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
-function suggest(p){var need={t:["b","s"],b:["t","s"],s:["t","b"],g:["t","s"]}[roleOf(p)]||["t","s"],NEU=["أسود","أبيض","بيج"],out=[];
- need.forEach(function(r){var best=null,bs=-1;Object.keys(S.products).forEach(function(k){var q=S.products[k];if(!q||k===p.id||q.hidden||q.badge==="out"||money(q.price)==null)return;q.id=k;if(roleOf(q)!==r)return;
-  var sc=0;(q.colors||[]).forEach(function(c){if((p.colors||[]).indexOf(c)>=0)sc+=2;if(NEU.indexOf(c)>=0)sc+=1});sc+=(hsh(p.id+k)%100)/1000;if(sc>bs){bs=sc;best=q}});if(best)out.push(best)});
- return out}
+var KIND={jackets:"outer",puffer:"outer",sweats:"inner",shirts:"inner",blouses:"inner",bodies:"inner",jeans:"bottom",pants:"bottom",tracks:"bottom",shoes:"shoes",bags:"bag"};
+function kindOf(p){if(KIND[p.sec])return KIND[p.sec];var sc=(S.sections||[]).filter(function(x){return x.id===p.sec})[0],n=(sc?sc.name:"")+" "+(p.name||"");
+ if(/شوز|جزم|كوتش|حذاء|صندل|بوت/.test(n))return "shoes";if(/شنط|حقيب/.test(n))return "bag";if(/بنطل|جينز|جيب|ترنج|شورت|سكيرت/.test(n))return "bottom";if(/جاكت|بافر|بالطو|معطف|كارديجان/.test(n))return "outer";return "inner"}
+var NEUT=["أسود","أبيض","بيج","رمادي","كحلي","بني","جملي","كريمي","اوف وايت","أوف وايت"];
+function isNeu(c){return NEUT.indexOf(c)>=0}
+function styleOf(q){var sc=(S.sections||[]).filter(function(x){return x.id===q.sec})[0],n=(sc?sc.name:"")+" "+(q.name||"");
+ if(/كوتش|سنيكر|ترنج|سويت|هودي|بافر|جينز/.test(n)||["sweats","tracks","puffer","jeans"].indexOf(q.sec)>=0)return "sport";if(/كعب|صندل|ساتان|بلوزة|شيميز|قميص|باليرينا/.test(n)||["blouses","shirts"].indexOf(q.sec)>=0)return "dress";return "mid"}
+function colorScore(p,q){var pc=p.colors||[],qc=q.colors||[],sc=0;qc.forEach(function(c){if(pc.indexOf(c)>=0)sc+=2;else if(isNeu(c))sc+=1.5;else if(pc.every(isNeu))sc+=1;else sc-=1});return Math.max(-2,Math.min(4,sc))}
+function styleScore(a,b){var x=styleOf(a),y=styleOf(b);return x===y?2:(x==="mid"||y==="mid"?1:-2)}
+function pickRole(p,kind,used){var c=[];Object.keys(S.products).forEach(function(k){var q=S.products[k];if(!q||k===p.id||q.hidden||q.badge==="out"||money(q.price)==null||used[k])return;q.id=k;if(kindOf(q)!==kind)return;c.push({q:q,s:colorScore(p,q)+styleScore(p,q)+Math.random()*1.5})});
+ c.sort(function(a,b){return b.s-a.s});var top=c.slice(0,3);return top.length?top[Math.floor(Math.random()*top.length)].q:null}
+var SUGG={};
+function suggest(p){if(SUGG[p.id])return SUGG[p.id];var k=kindOf(p),r=Math.random()<.65,second=r?"shoes":"bag",need={inner:["bottom",second],outer:["inner","bottom"],bottom:["inner",second],shoes:["inner","bottom"],bag:["inner","bottom"]}[k]||["inner","bottom"],out=[],used={};
+ need.forEach(function(role){var q=pickRole(p,role,used);if(q){used[q.id]=1;out.push(q)}});
+ if(out.length<2&&k!=="shoes"){var q=pickRole(p,"shoes",used);if(q&&out.indexOf(q)<0)out.push(q)}
+ SUGG[p.id]=out;return out}
 function bundDisc(){var f=cart.filter(function(c){return c.b&&c.price!=null}),ids={};f.forEach(function(c){ids[c.id]=1});if(Object.keys(ids).length<2||!FT.outfit.on)return 0;var t=f.reduce(function(a,c){return a+c.price*c.q},0);return Math.round(t*FT.outfit.disc/100)}
 function outfitHtml(p){if(!FT.outfit.on||p.badge==="out")return "";var sg=suggest(p);if(!sg.length||money(p.price)==null)return "";
  var tot=money(p.price)+sg.reduce(function(a,q){return a+money(q.price)},0),dc=Math.round(tot*FT.outfit.disc/100);
@@ -596,7 +606,7 @@ function girlSvg(k,h){var cx=64,sh=18+6*k,c=22*k,wv=17*k,hp=24*k,F=function(n){r
  for(var i=0;i<3;i++){var y=ly[i],x1=cx-hw[i],x2=cx+hw[i];o+="<line x1='"+F(x1)+"' y1='"+y+"' x2='"+F(x2)+"' y2='"+y+"' stroke='#fff' stroke-opacity='.85' stroke-width='1.2'/><line x1='"+F(x2)+"' y1='"+y+"' x2='122' y2='"+y+"' stroke='#fff' stroke-opacity='.5' stroke-dasharray='3 3'/><circle cx='"+F(x1)+"' cy='"+y+"' r='3' fill='#34c26b'/><circle cx='"+F(x2)+"' cy='"+y+"' r='3' fill='#34c26b'/><text x='126' y='"+(y-2)+"' direction='ltr' font-size='9' fill='var(--mut)' font-family='inherit'>"+lb[i]+"</text><text x='126' y='"+(y+10)+"' direction='ltr' font-size='11' font-weight='800' fill='var(--tx)' font-family='inherit'>~"+cv[i]+" سم</text>"}
  if(h)o+="<text x='"+cx+"' y='214' display='none'></text>";
  return "<svg viewBox='0 0 190 250' class='girl' role='img' aria-label='رسمة توضيحية للقياسات'>"+o+"</svg>"}
-function szHtml(p){if(!FT.size.on||p.badge==="out"||["t","b"].indexOf(roleOf(p))<0)return "";var ok=(p.sizes||[]).some(function(s){return SZL.indexOf(String(s).toUpperCase())>=0});if(!ok)return "";
+function szHtml(p){if(!FT.size.on||p.badge==="out"||["inner","outer","bottom"].indexOf(kindOf(p))<0)return "";var ok=(p.sizes||[]).some(function(s){return SZL.indexOf(String(s).toUpperCase())>=0});if(!ok)return "";
  return "<button class='lnk' id='szb'>مش متأكدة من مقاسك؟ احسبيه 📏</button><div class='szp' id='szp' hidden><div id='szfig'>"+girlSvg(1)+"</div><div class='note' style='text-align:center'>رسمة توضيحية. القياسات تقريبية وبتتغيّر مع طولك ووزنك.</div><div class='szf'><label>الطول (سم)<input id='szh' type='number' inputmode='numeric' min='130' max='210' placeholder='165'></label><label>الوزن (كجم)<input id='szw' type='number' inputmode='numeric' min='30' max='200' placeholder='60'></label><label>مقاسك المعتاد<select id='szu'><option value=''>مش عارفة</option>"+SZL.map(function(s){return "<option>"+s+"</option>"}).join("")+"</select></label><label>بتحبي اللبس<select id='szt'><option value='n'>عادي</option><option value='tight'>ضيّق</option><option value='wide'>واسع</option></select></label></div><div id='szr'></div></div>"}
 function bindSize(p){var b=$("#szb");if(!b)return;var sv={};try{sv=JSON.parse(localStorage.getItem("yobe_sz")||"{}")||{}}catch(e){}
  $("#szh").value=sv.h||"";$("#szw").value=sv.w||"";$("#szu").value=sv.u||"";$("#szt").value=sv.t||"n";
