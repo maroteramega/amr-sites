@@ -477,7 +477,7 @@ function renderShare(){
    (ok?"<p>استخدميه في السلة وهيتخصم "+off+" من الطلب.</p><div class='cdbox'><b id='dcode'>"+esc(SH.code)+"</b><button class='btn ghost' id='dcp' style='padding:8px 16px'>نسخ</button></div>"
       :"<p>شاركي لينكك الخاص مع "+need+" صحاب، وأول ما "+need+" أفراد مختلفين يفتحوه الكود بيظهر هنا.</p><div class='dots'>"+dots+"<span>"+n+" من "+need+"</span></div><div class='ctas'><button class='btn' id='dsh'>شاركي اللينك</button><button class='btn ghost' id='dcl'>انسخي اللينك</button></div><p style='font-size:12px'>كل مرة بتدوسي بيتعمل لينك جديد. اللينك بيتحسب لما حد غيرك يفتحه.</p>");
   var cp=$("#dcp");if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(SH.code);toast("اتنسخ الكود")}catch(e){}};
-  var sh=$("#dsh");if(sh)sh.onclick=function(){var u=newLink();if(!u)return;var d={title:"YOBE",text:"شوفي YOBE، أزياء حريمي حلوة:",url:u};if(navigator.share){navigator.share(d).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(d.text+"\n"+u),"_blank")}};
+  var sh=$("#dsh");if(sh)sh.onclick=function(){var u=newLink();if(!u)return;var d={title:"YOBE",text:"يوبي عامل عروض",url:u};if(navigator.share){navigator.share(d).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(d.text+"\n"+u),"_blank")}};
   var cl=$("#dcl");if(cl)cl.onclick=function(){var u=newLink();if(!u)return;try{navigator.clipboard.writeText(u);toast("اتنسخ لينك جديد")}catch(e){prompt("انسخي اللينك",u)}};
 }
 function watchTok(t){if(!db)return;db.ref("yobe/share/opens/"+t).on("value",function(sn){OPEN[t]=Object.keys(sn.val()||{});renderShare()})}
@@ -493,7 +493,7 @@ function discAmt(t){if(!DISC||!SH)return 0;return DISC.type==="pct"?Math.round(t
 var SYN={jackets:"جاكت جاكيت jacket coat جاكتات بالطو معطف ترينش",puffer:"بافر puffer دافي شتوي جاكت بافر",sweats:"سويتشرت سويت sweat sweatshirt هودي hoodie",jeans:"جينز jeans denim دنيم",pants:"بنطلون بنطال بناطيل pants trousers",bodies:"بادي باديهات body bodysuit",tracks:"ترنج ترنجات tracksuit رياضي",shirts:"شيميز قميص قمصان shirt",shoes:"شوز جزمه جزم حذاء كوتشي كوتشيات sneaker sneakers shoes",bags:"شنطه شنط حقيبه حقائب bag bags handbag",blouses:"بلوزه بلوزات blouse توب top"};
 function nrm(t){return String(t||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^a-z0-9\u0600-\u06FF\- ]+/g," ").replace(/\s+/g," ").trim()}
 function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
-function tokOk(tok,hay,words){if(hay.indexOf(tok)>=0)return true;if(tok.length>=4){for(var i=0;i<words.length;i++){if(words[i].length>=3&&lev(tok,words[i])<=1)return true;if(words[i].length>=4&&tok.length>=4&&(words[i].indexOf(tok)===0||tok.indexOf(words[i])===0))return true}}return false}
+function tokOk(tok,hay,words){if(hay.indexOf(tok)>=0)return true;if(tok.length>=4&&!/[0-9]/.test(tok)){for(var i=0;i<words.length;i++){if(words[i].length>=3&&lev(tok,words[i])<=1)return true;if(words[i].length>=4&&tok.length>=4&&(words[i].indexOf(tok)===0||tok.indexOf(words[i])===0))return true}}return false}
 function doSearch(){
   var q=nrm($("#sq").value),on=!!q,main=$("#shop"),box=$("#sres");
   $("#sx").hidden=!$("#sq").value;main.classList.toggle("qon",on);box.hidden=!on;
