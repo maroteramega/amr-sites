@@ -304,6 +304,7 @@ function defaults(){
 }
 var S=defaults(),IMG={},cart=[],sel={},db=null,FAV={};
 try{FAV=JSON.parse(localStorage.getItem("yobe_fav")||"{}")||{}}catch(e){FAV={}}
+try{var _c=JSON.parse(localStorage.getItem("yobe_cart")||"[]");if(Array.isArray(_c))cart=_c.filter(function(c){return c&&c.id&&c.k&&c.q>0}).slice(0,60)}catch(e){cart=[]}
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -404,7 +405,7 @@ function addCart(p,bun){
   if(f){f.q++;if(bun)f.b=1}else cart.push({k:k,id:p.id,code:p.code||"",name:p.name,size:sel.size,color:sel.color,price:money(p.price),q:1,b:bun?1:0});
   cartUi();
 }
-function cartUi(){var n=cart.reduce(function(a,c){return a+c.q},0),b=$("#cartN");b.textContent=n;b.classList.toggle("on",n>0)}
+function cartUi(){try{localStorage.setItem("yobe_cart",JSON.stringify(cart))}catch(e){}var n=cart.reduce(function(a,c){return a+c.q},0),b=$("#cartN");b.textContent=n;b.classList.toggle("on",n>0)}
 $("#cartBtn").onclick=function(){openCart()};
 function total(){var t=0,miss=false;cart.forEach(function(c){if(c.price==null)miss=true;else t+=c.price*c.q});return {t:t,miss:miss}}
 function openCart(){
@@ -624,9 +625,10 @@ function applyRemote(v){
   var secs=Array.isArray(v.sections)?v.sections.filter(Boolean):Object.keys(v.sections).map(function(k){return v.sections[k]});
   S={sections:secs,products:v.products,terms:v.terms||DEFAULT_TERMS};mergeFeat(v.feat);
   Object.keys(S.products).forEach(function(k){var p=S.products[k];if(p&&!Array.isArray(p.sizes))p.sizes=p.sizes?Object.keys(p.sizes).map(function(i){return p.sizes[i]}):[];if(p&&!Array.isArray(p.colors))p.colors=p.colors?Object.keys(p.colors).map(function(i){return p.colors[i]}):[]});
+  var _l=cart.length;cart=cart.filter(function(c){var p=S.products[c.id];if(p&&!p.hidden&&p.badge!=="out"){c.price=money(p.price);c.name=p.name;c.code=p.code||"";return true}return false});if(cart.length!==_l||_l)cartUi();
   render();renderWheelCard();
 }
-render();renderWheelCard();
+cartUi();render();renderWheelCard();
 (function(){var C=window.FIREBASE_CONFIG;if(!C||!C.databaseURL)return;
  function ld(u,cb){var s=document.createElement("script");s.src=u;s.onload=cb;document.head.appendChild(s)}
  ld("https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",function(){ld("https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js",function(){
