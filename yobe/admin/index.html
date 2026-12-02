@@ -54,7 +54,7 @@ if(!cfg.databaseURL)$("#setup").hidden=false;else{
  $("#lp").addEventListener("keydown",function(e){if(e.key==="Enter")$("#lb").click()});
  $("#out").onclick=function(){firebase.auth().signOut()};
 }
-$$("#tabs button[data-t]").forEach(function(b){b.onclick=function(){collect();$$("#tabs button[data-t]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");["prod","secs","res","set"].forEach(function(t){$("#t-"+t).hidden=t!==b.dataset.t});$("#bar").hidden=b.dataset.t==="res"}});
+$$("#tabs button[data-t]").forEach(function(b){b.onclick=function(){collect();$$("#tabs button[data-t]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");["prod","secs","res","set"].forEach(function(t){$("#t-"+t).hidden=t!==b.dataset.t});$("#bar").hidden=b.dataset.t==="res";$("#q").hidden=b.dataset.t!=="prod"}});
 function load(){
  db.ref("yobe/state").once("value").then(function(sn){var v=sn.val();
   if(v&&v.sections&&v.products){S={sections:arr(v.sections),products:v.products,terms:v.terms||DEFAULT_TERMS};Object.keys(S.products).forEach(function(k){var p=S.products[k];p.sizes=arr(p.sizes);p.colors=arr(p.colors)})}else S=defaults();
