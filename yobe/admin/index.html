@@ -58,9 +58,10 @@ $$("#tabs button[data-t]").forEach(function(b){b.onclick=function(){collect();$$
 function load(){
  db.ref("yobe/state").once("value").then(function(sn){var v=sn.val();
   if(v&&v.sections&&v.products){S={sections:arr(v.sections),products:v.products,terms:v.terms||DEFAULT_TERMS};Object.keys(S.products).forEach(function(k){var p=S.products[k];p.sizes=arr(p.sizes);p.colors=arr(p.colors)})}else S=defaults();
-  return db.ref("yobe/img").once("value")}).then(function(sn){IMG=sn.val()||{};ensureCodes();render();loadRes()}).catch(function(){alert("حصلت مشكلة في قراءة البيانات.")});
+  return db.ref("yobe/img").once("value")}).then(function(sn){IMG=sn.val()||{};ensureCodes();return db.ref("yobe/share/config").once("value")}).then(function(cs){var c=cs.val();SHC=c||{on:true,code:"YB"+Math.random().toString(36).slice(2,8).toUpperCase().replace(/[^A-Z0-9]/g,"K"),type:"pct",amount:10,need:3};render();loadRes()}).catch(function(){alert("حصلت مشكلة في قراءة البيانات.")});
 }
 
+var SHC=null;
 var LET={jackets:"J",puffer:"P",sweats:"W",jeans:"D",pants:"T",bodies:"B",tracks:"K",shirts:"H",shoes:"F",bags:"G",blouses:"L"};
 function secLetter(id){var s=S.sections.filter(function(x){return x.id===id})[0];if(!s)return"X";if(s.letter)return s.letter;var l=LET[id];if(!l||S.sections.some(function(x){return x.letter===l&&x!==s})){var used=S.sections.map(function(x){return x.letter||LET[x.id]}),AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";l="X";for(var i=0;i<26;i++)if(used.indexOf(AB[i])<0){l=AB[i];break}}s.letter=l;return l}
 function nextCode(sec){var l=secLetter(sec),mx=0;Object.keys(S.products).forEach(function(k){var c=S.products[k].code||"";if(c.indexOf(l+"-")===0){var n=parseInt(c.slice(2),10);if(n>mx)mx=n}});return l+"-"+(mx+1<10?"0":"")+(mx+1)}
@@ -89,6 +90,7 @@ function collect(){
  if(!S)return;
  $$("#t-prod .card").forEach(function(c){var p=S.products[c.dataset.id];if(!p)return;p.name=$(".pn",c).value.trim()||p.name;var pr=$(".pp",c).value.trim();p.price=pr===""?"":+pr;p.badge=$(".pb",c).value;p.sizes=split($(".pz",c).value);p.colors=split($(".pc",c).value);p.sec=$(".ps",c).value;p.code=($(".pcode",c).value||"").trim().toUpperCase().replace(/\s+/g,"");p.hidden=$(".ph",c).checked})
  $$("#t-secs .row").forEach(function(r,i){var s=S.sections[+r.dataset.i];if(!s)return;s.name=$(".sn",r).value.trim()||s.name;s.hidden=$(".sh",r).checked});
+ if($("#sh-code")){SHC={on:$("#sh-on").checked,code:$("#sh-code").value.trim().toUpperCase().replace(/\s+/g,""),type:$("#sh-type").value,amount:+$("#sh-amt").value||0,need:Math.max(1,Math.min(10,+$("#sh-need").value||3))}}
  if($("#terms"))S.terms=$("#terms").value.trim()||DEFAULT_TERMS;
 }
 function renderSecs(){
@@ -101,7 +103,7 @@ function renderSecs(){
  $("#nsb").onclick=function(){var n=$("#ns").value.trim();if(!n)return;collect();S.sections.push({id:"s"+Date.now().toString(36),name:n});renderSecs();renderProd()};
 }
 function renderSet(){
- $("#t-set").innerHTML="<div class='card'><h2>شروط الحجز بعربون</h2><textarea id='terms' rows='4'>"+esc(S.terms||"")+"</textarea></div>"+
+ $("#t-set").innerHTML="<div class='card'><h2>خصم المشاركة</h2><label class='s'><input type='checkbox' id='sh-on'"+(SHC&&SHC.on?" checked":"")+"> شغّال</label><input id='sh-code' value=\""+esc(SHC?SHC.code:"")+"\" placeholder='كود الخصم' style='direction:ltr;letter-spacing:.1em'><div class='r'><select id='sh-type'><option value='pct'"+(SHC&&SHC.type==='pct'?" selected":"")+">نسبة %</option><option value='amt'"+(SHC&&SHC.type==='amt'?" selected":"")+">مبلغ بالجنيه</option></select><input id='sh-amt' type='number' min='1' value='"+esc(SHC?SHC.amount:10)+"' placeholder='قيمة الخصم'><input id='sh-need' type='number' min='1' max='10' value='"+esc(SHC?SHC.need:3)+"' placeholder='عدد الناس'></div><div class='mut'>الكود بيظهر للعميلة لما العدد ده من الناس المختلفة يفتحوا لينك المشاركة بتاعها. الخانات: نوع الخصم، قيمته، عدد الناس.</div></div><div class='card'><h2>شروط الحجز بعربون</h2><textarea id='terms' rows='4'>"+esc(S.terms||"")+"</textarea></div>"+
  "<div class='card'><h2>تغيير الإيميل</h2><input id='ne' type='email' placeholder='الإيميل الجديد'><input id='cp1' type='password' placeholder='الباسورد الحالي'><button id='ceb'>غيّر الإيميل</button></div>"+
  "<div class='card'><h2>تغيير الباسورد</h2><input id='cp2' type='password' placeholder='الباسورد الحالي'><input id='np' type='password' placeholder='الباسورد الجديد (6 حروف على الأقل)'><button id='cpb'>غيّر الباسورد</button></div><div class='m' id='sm'></div>";
  function reauth(pw){var u=firebase.auth().currentUser;return u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw)).then(function(){return u})}
@@ -111,7 +113,7 @@ function renderSet(){
 function flash(t){$("#msg").textContent=t;setTimeout(function(){$("#msg").textContent=""},4000)}
 $("#save").onclick=function(){collect();var seen={},dup="";Object.keys(S.products).forEach(function(k){var c=S.products[k].code;if(!c)return;if(seen[c])dup=c;seen[c]=1});if(dup){alert("الكود "+dup+" مكرر. غيّره لأن كل قطعة لازم يكون ليها كود مختلف.");return}var st={sections:S.sections,products:{},terms:S.terms,updatedAt:Date.now()};
  Object.keys(S.products).forEach(function(k){var p=S.products[k];st.products[k]={sec:p.sec,name:p.name,price:p.price===""?"":p.price,badge:p.badge,sizes:p.sizes,colors:p.colors,ord:p.ord||0,hidden:!!p.hidden,code:p.code||""}});
- $("#msg").textContent="بيحفظ...";db.ref("yobe/state").set(st).then(function(){flash("اتحفظ ✓ بيظهر على المواقع خلال ثواني")}).catch(function(){$("#msg").textContent="";alert("الحفظ مرفوض.")})};
+ $("#msg").textContent="بيحفظ...";db.ref("yobe/state").set(st).then(function(){return db.ref("yobe/share/config").set(SHC)}).then(function(){flash("اتحفظ ✓ بيظهر على المواقع خلال ثواني")}).catch(function(){$("#msg").textContent="";alert("الحفظ مرفوض.")})};
 /* reservations */
 function loadRes(){db.ref("yobe/reservations").on("value",function(sn){var v=sn.val()||{},ids=Object.keys(v).sort(function(a,b){return v[b].ts-v[a].ts});
  var n=ids.filter(function(k){return v[k].status==="new"}).length;$("#rc").textContent=n?"("+n+")":"";

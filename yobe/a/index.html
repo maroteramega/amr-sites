@@ -133,6 +133,14 @@ main{max-width:1180px;margin:auto;padding:0 16px 40px;position:relative;z-index:
 .cb .p.na{color:var(--mut);font-weight:600;font-size:13px}
 .cb .o{color:var(--mut);font-size:13px;text-decoration:line-through}
 .cd{font-size:11px;color:var(--mut);letter-spacing:.1em;direction:ltr;text-align:right;font-weight:700;margin-top:1px}
+.shr{margin-top:34px;border:1px solid var(--line);border-radius:22px;padding:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--card) 90%,transparent),rgba(var(--rgb),.08));position:relative;overflow:hidden;display:grid;gap:12px}
+.shr h3{margin:0;font-size:20px}.shr p{margin:0;color:var(--mut);font-size:14px}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--bg);font-style:normal;font-weight:900;transition:.4s}
+.dots i.on{background:var(--ac);border:2px solid var(--ac);transform:scale(1.08)}
+.dots span{color:var(--mut);font-size:13px;margin-inline-start:6px}
+.cdbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cdbox b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;font-size:20px;color:var(--ac);border:1px dashed var(--ac);border-radius:12px;padding:8px 14px;direction:ltr}
 .empty{color:var(--mut);padding:18px 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:150;opacity:0;visibility:hidden;transition:.3s;display:flex;align-items:flex-end;justify-content:center}
 .ov.on{opacity:1;visibility:visible}
@@ -228,6 +236,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:2
 </div>
 
 <main id="shop">
+ <section class="shr" id="share" hidden></section>
  <section class="blk" id="cats"><div class="hh"><span class="n">01</span><h2>الأقسام</h2></div><div class="cats" id="catGrid"></div></section>
  <section class="blk" id="newin"><div class="hh"><span class="n">02</span><h2>وصل حديثًا</h2></div><div class="car" id="car"></div></section>
  <div id="secs"></div>
@@ -381,7 +390,11 @@ function openCart(){
   else{
     h+=cart.map(function(c,i){return "<div class='ci'><div class='ph th' data-img='"+esc(c.id)+"'></div><div class='t'><b>"+esc(c.name)+"</b><span>"+(c.code?esc(c.code)+" · ":"")+"مقاس "+esc(c.size)+" · "+esc(c.color)+(c.price==null?"":" · "+c.price+" جنيه")+"</span></div><div class='qty'><button data-d='-1' data-i='"+i+"'>−</button><span>"+c.q+"</span><button data-d='1' data-i='"+i+"'>+</button></div></div>"}).join("");
     var T=total();
-    h+="<div class='tot'><span>الإجمالي</span><span>"+(T.t===0&&T.miss?"يتأكد مع المحل":T.t+" جنيه"+(T.miss?" +":""))+"</span></div>"+(T.miss?"<div class='note'>فيه قطع سعرها هيتأكد مع المحل.</div>":"")+
+    var dsc=discAmt(T.t);
+    if(DISC&&(!SH||!SH.on||SH.code.toUpperCase()!==DISC.code))DISC=null;
+    h+=(SH&&SH.on&&SH.code?"<div class='lbl'>كود خصم</div><div class='cdbox'><input id='dc' placeholder='اكتبي الكود' style='flex:1;margin:0;direction:ltr' value='"+(DISC?esc(DISC.code):"")+"'><button class='btn ghost' id='dca' style='padding:11px 18px'>"+(DISC?"اتطبّق ✓":"تطبيق")+"</button></div>":"")+
+     (dsc?"<div class='tot' style='font-size:15px;margin:8px 0 0'><span>خصم</span><span>- "+dsc+" جنيه</span></div>":"")+
+     "<div class='tot'><span>الإجمالي</span><span>"+(T.t===0&&T.miss?"يتأكد مع المحل":(T.t-dsc)+" جنيه"+(T.miss?" +":""))+"</span></div>"+(T.miss?"<div class='note'>فيه قطع سعرها هيتأكد مع المحل.</div>":"")+
      "<div class='lbl'>بيانات الطلب</div><input id='on' placeholder='الاسم'><input id='op' placeholder='رقم الموبايل' inputmode='tel'><textarea id='oa' rows='2' placeholder='العنوان بالتفصيل'></textarea>"+
      "<button class='btn' style='width:100%' id='send'>اطلبي دلوقتي على واتساب</button>";
   }
@@ -390,12 +403,13 @@ function openCart(){
   $$("#shC .ph[data-img]").forEach(function(el){loadImg(el.dataset.img,el)});
   $$("#shC .qty button").forEach(function(b){b.onclick=function(){var c=cart[+b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.i,1);cartUi();openCart()}});
   var s=$("#send");if(s)s.onclick=sendOrder;
+  var da=$("#dca");if(da)da.onclick=function(){var v=($("#dc").value||"").trim().toUpperCase();if(SH&&SH.on&&v&&v===SH.code.toUpperCase()){DISC={code:v,type:SH.type,amount:SH.amount};toast("اتطبّق الخصم")}else{DISC=null;toast("الكود مش صحيح")}openCart()};
 }
 function sendOrder(){
   var n=$("#on").value.trim(),p=$("#op").value.trim(),a=$("#oa").value.trim();
   if(!n||!p||!a){toast("اكتبي الاسم والموبايل والعنوان");return}
   var T=total(),m="طلب جديد من موقع YOBE\n\n"+cart.map(function(c){return "• "+(c.code?"["+c.code+"] ":"")+c.name+" | مقاس "+c.size+" | لون "+c.color+" | عدد "+c.q+(c.price==null?"":" | "+c.price*c.q+" جنيه")}).join("\n")+
-   "\n\nالإجمالي: "+(T.t===0&&T.miss?"السعر يتأكد مع المحل":T.t+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":""))+"\n\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
+   "\n\n"+(DISC&&discAmt(T.t)?"كود خصم: "+DISC.code+" (- "+discAmt(T.t)+" جنيه)\n":"")+"الإجمالي: "+(T.t===0&&T.miss?"السعر يتأكد مع المحل":(T.t-discAmt(T.t))+" جنيه"+(T.miss?" (+ قطع سعرها يتأكد)":""))+"\n\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
   window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank");
 }
 function compress(file,max,q){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.src=r.result};r.readAsDataURL(file)})}
@@ -436,6 +450,34 @@ function openReserve(p){
     if(db)put();else{wa();closeOv("#ovR")}
   };
 }
+
+var SH=null,VID="",TOK=[],OPEN={},DISC=null,shareDb=false;
+try{VID=localStorage.getItem("yobe_v")||"";if(!VID){var _a=new Uint8Array(10);crypto.getRandomValues(_a);VID=Array.prototype.map.call(_a,function(x){return("0"+x.toString(16)).slice(-2)}).join("");localStorage.setItem("yobe_v",VID)}TOK=JSON.parse(localStorage.getItem("yobe_tok")||"[]")||[]}catch(e){VID=VID||("v"+Math.random().toString(36).slice(2)+Date.now().toString(36))}
+function rnd(n){var a=new Uint8Array(n);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<n;i++)a[i]=Math.floor(Math.random()*256)}return Array.prototype.map.call(a,function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function shareCount(){var m={};Object.keys(OPEN).forEach(function(t){(OPEN[t]||[]).forEach(function(v){if(v!==VID)m[v]=1})});return Object.keys(m).length}
+function unlocked(){try{if(localStorage.getItem("yobe_unl")==="1")return true}catch(e){}return !!(SH&&shareCount()>=SH.need)}
+function renderShare(){
+  var box=$("#share");if(!SH||!SH.on||!SH.code){box.hidden=true;return}
+  var n=shareCount(),need=SH.need,ok=n>=need;if(ok){try{localStorage.setItem("yobe_unl","1")}catch(e){}}ok=ok||unlocked();
+  var dots="";for(var i=0;i<need;i++)dots+="<i class='"+(i<n||ok?"on":"")+"'>"+(i<n||ok?"✓":"")+"</i>";
+  var off=SH.type==="pct"?SH.amount+"%":SH.amount+" جنيه";
+  box.hidden=false;
+  box.innerHTML="<h3>"+(ok?"كود الخصم اتفتح 🎉":"افتحي كود خصم "+off)+"</h3>"+
+   (ok?"<p>استخدميه في السلة وهيتخصم "+off+" من الطلب.</p><div class='cdbox'><b id='dcode'>"+esc(SH.code)+"</b><button class='btn ghost' id='dcp' style='padding:8px 16px'>نسخ</button></div>"
+      :"<p>شاركي لينكك الخاص مع "+need+" صحاب، وأول ما "+need+" ناس مختلفين يفتحوه الكود بيظهر هنا.</p><div class='dots'>"+dots+"<span>"+n+" من "+need+"</span></div><div class='ctas'><button class='btn' id='dsh'>شاركي اللينك</button><button class='btn ghost' id='dcl'>انسخي اللينك</button></div><p style='font-size:12px'>كل مرة بتدوسي بيتعمل لينك جديد. اللينك بيتحسب لما حد غيرك يفتحه.</p>");
+  var cp=$("#dcp");if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(SH.code);toast("اتنسخ الكود")}catch(e){}};
+  var sh=$("#dsh");if(sh)sh.onclick=function(){var u=newLink();if(!u)return;var d={title:"YOBE",text:"شوفي YOBE، أزياء حريمي حلوة:",url:u};if(navigator.share){navigator.share(d).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(d.text+"\n"+u),"_blank")}};
+  var cl=$("#dcl");if(cl)cl.onclick=function(){var u=newLink();if(!u)return;try{navigator.clipboard.writeText(u);toast("اتنسخ لينك جديد")}catch(e){prompt("انسخي اللينك",u)}};
+}
+function watchTok(t){if(!db)return;db.ref("yobe/share/opens/"+t).on("value",function(sn){OPEN[t]=Object.keys(sn.val()||{});renderShare()})}
+function newLink(){if(!db){toast("استني ثواني وجرّبي تاني");return ""}var t=rnd(8);db.ref("yobe/share/links/"+t).set({u:VID,ts:Date.now()}).catch(function(){});TOK.push(t);if(TOK.length>40)TOK=TOK.slice(-40);try{localStorage.setItem("yobe_tok",JSON.stringify(TOK))}catch(e){}watchTok(t);return location.origin+location.pathname+"?r="+t}
+function shareInit(){
+  db.ref("yobe/share/config").on("value",function(sn){var c=sn.val();SH=c?{on:!!c.on,code:String(c.code||""),type:c.type==="amt"?"amt":"pct",amount:+c.amount||0,need:Math.max(1,Math.min(10,+c.need||3))}:null;renderShare();if($("#ovC").classList.contains("on")&&!document.activeElement.matches("input,textarea"))openCart()});
+  TOK.forEach(watchTok);
+  var m=/[?&]r=([a-f0-9]{8,40})/.exec(location.search);
+  if(m){var t=m[1];db.ref("yobe/share/links/"+t).once("value").then(function(sn){var l=sn.val();if(l&&l.u&&l.u!==VID)db.ref("yobe/share/opens/"+t+"/"+VID).set(Date.now()).catch(function(){})}).catch(function(){})}
+}
+function discAmt(t){if(!DISC||!SH)return 0;return DISC.type==="pct"?Math.round(t*DISC.amount/100):Math.min(DISC.amount,t)}
 function applyRemote(v){
   if(!v||!v.sections||!v.products)return;
   var secs=Array.isArray(v.sections)?v.sections.filter(Boolean):Object.keys(v.sections).map(function(k){return v.sections[k]});
@@ -447,7 +489,7 @@ render();
 (function(){var C=window.FIREBASE_CONFIG;if(!C||!C.databaseURL)return;
  function ld(u,cb){var s=document.createElement("script");s.src=u;s.onload=cb;document.head.appendChild(s)}
  ld("https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",function(){ld("https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js",function(){
-  try{firebase.initializeApp(C);db=firebase.database();db.ref("yobe/state").on("value",function(sn){applyRemote(sn.val())});
+  try{firebase.initializeApp(C);db=firebase.database();shareInit();db.ref("yobe/state").on("value",function(sn){applyRemote(sn.val())});
    $$(".ph[data-img]").forEach(function(el){loadImg(el.dataset.img,el)})}catch(e){}
  })})})();
 </script>
