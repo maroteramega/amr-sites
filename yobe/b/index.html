@@ -141,6 +141,14 @@ main{max-width:1180px;margin:auto;padding:0 16px 40px;position:relative;z-index:
 .dots span{color:var(--mut);font-size:13px;margin-inline-start:6px}
 .cdbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cdbox b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;font-size:20px;color:var(--ac);border:1px dashed var(--ac);border-radius:12px;padding:8px 14px;direction:ltr}
+.sbar{position:relative;margin-top:26px;display:flex;align-items:center}
+.sbar svg{position:absolute;inset-inline-start:16px;width:20px;height:20px;color:var(--ac);pointer-events:none}
+.sbar input{margin:0;padding:15px 48px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:16px;transition:.25s}
+.sbar input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(var(--rgb),.14)}
+.sbar button{position:absolute;inset-inline-end:8px;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg2);color:var(--tx);font-size:20px;line-height:1}
+#sres{padding-top:22px}
+main.qon #share,main.qon #cats,main.qon #newin,main.qon #secs{display:none!important}
+.sinfo{color:var(--mut);font-size:14px;margin-bottom:12px}
 .empty{color:var(--mut);padding:18px 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:150;opacity:0;visibility:hidden;transition:.3s;display:flex;align-items:flex-end;justify-content:center}
 .ov.on{opacity:1;visibility:visible}
@@ -236,6 +244,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:2
 </div>
 
 <main id="shop">
+ <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" type="search" enterkeyhint="search" placeholder="ابحثي عن قطعة أو قسم أو كود..." autocomplete="off"><button id="sx" hidden aria-label="مسح">×</button></div>
+ <div id="sres" hidden></div>
  <section class="shr" id="share" hidden></section>
  <section class="blk" id="cats"><div class="hh"><span class="n">01</span><h2>الأقسام</h2></div><div class="cats" id="catGrid"></div></section>
  <section class="blk" id="newin"><div class="hh"><span class="n">02</span><h2>وصل حديثًا</h2></div><div class="car" id="car"></div></section>
@@ -328,6 +338,7 @@ function render(){
   $$(".blk[data-sec]").forEach(function(b){spy.observe(b)});
   $$(".ph[data-img]").forEach(function(el){loadImg(el.dataset.img,el)});
   saveFav();
+  if(window.doSearch&&$("#sq")&&$("#sq").value)doSearch();
 }
 function tilt(c){if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
   c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(700px) rotateY("+(x*-6)+"deg) rotateX("+(y*6)+"deg) translateY(-3px)"});
@@ -478,6 +489,26 @@ function shareInit(){
   if(m){var t=m[1];db.ref("yobe/share/links/"+t).once("value").then(function(sn){var l=sn.val();if(l&&l.u&&l.u!==VID)db.ref("yobe/share/opens/"+t+"/"+VID).set(Date.now()).catch(function(){})}).catch(function(){})}
 }
 function discAmt(t){if(!DISC||!SH)return 0;return DISC.type==="pct"?Math.round(t*DISC.amount/100):Math.min(DISC.amount,t)}
+
+var SYN={jackets:"جاكت جاكيت jacket coat جاكتات بالطو معطف ترينش",puffer:"بافر puffer دافي شتوي جاكت بافر",sweats:"سويتشرت سويت sweat sweatshirt هودي hoodie",jeans:"جينز jeans denim دنيم",pants:"بنطلون بنطال بناطيل pants trousers",bodies:"بادي باديهات body bodysuit",tracks:"ترنج ترنجات tracksuit رياضي",shirts:"شيميز قميص قمصان shirt",shoes:"شوز جزمه جزم حذاء كوتشي كوتشيات sneaker sneakers shoes",bags:"شنطه شنط حقيبه حقائب bag bags handbag",blouses:"بلوزه بلوزات blouse توب top"};
+function nrm(t){return String(t||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^a-z0-9\u0600-\u06FF\- ]+/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function tokOk(tok,hay,words){if(hay.indexOf(tok)>=0)return true;if(tok.length>=4){for(var i=0;i<words.length;i++){if(words[i].length>=3&&lev(tok,words[i])<=1)return true;if(words[i].length>=4&&tok.length>=4&&(words[i].indexOf(tok)===0||tok.indexOf(words[i])===0))return true}}return false}
+function doSearch(){
+  var q=nrm($("#sq").value),on=!!q,main=$("#shop"),box=$("#sres");
+  $("#sx").hidden=!$("#sq").value;main.classList.toggle("qon",on);box.hidden=!on;
+  if(!on){box.innerHTML="";return}
+  var toks=q.split(" ").filter(Boolean),secName={};S.sections.forEach(function(x){secName[x.id]=x.name});
+  var hits=allProducts().filter(function(p){
+    var hay=nrm([p.name,secName[p.sec],p.code,(p.colors||[]).join(" "),(p.sizes||[]).join(" "),SYN[p.sec]||"",p.badge==="new"?"جديد new":"",p.badge==="out"?"خلص":""].join(" ")),words=hay.split(" ");
+    return toks.every(function(t){return tokOk(t,hay,words)})
+  }).sort(function(a,b){return (a.badge==="out")-(b.badge==="out")});
+  box.innerHTML=hits.length?"<div class='sinfo'>"+hits.length+" نتيجة</div><div class='grid'>"+hits.map(function(p,i){return cardHtml(p,i%4)}).join("")+"</div>":"<div class='empty'>مفيش نتيجة لـ \u201c"+esc($("#sq").value.trim())+"\u201d. جرّبي كلمة تانية زي \u201cبافر\u201d أو \u201cشنطة\u201d أو كود زي P-01.</div>";
+  $$(".card",box).forEach(function(c){c.classList.add("in");c.onclick=function(e){if(e.target.closest(".hrt"))return;openProd(c.dataset.id)};tilt(c)});
+  $$(".card .hrt",box).forEach(function(b){b.onclick=function(e){e.stopPropagation();toggleFav(b.dataset.id)}});
+  $$(".ph[data-img]",box).forEach(function(el){loadImg(el.dataset.img,el)});
+}
+(function(){var t;$("#sq").addEventListener("input",function(){clearTimeout(t);t=setTimeout(doSearch,120)});$("#sx").onclick=function(){$("#sq").value="";doSearch();$("#sq").focus()}})();
 function applyRemote(v){
   if(!v||!v.sections||!v.products)return;
   var secs=Array.isArray(v.sections)?v.sections.filter(Boolean):Object.keys(v.sections).map(function(k){return v.sections[k]});
