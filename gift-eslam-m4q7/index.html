@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>اسلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e63e9;--blue-d:#1647b0;--navy:#0f2a5c;--sky:#eaf2ff;--sky2:#d6e6ff;--line:rgba(30,99,233,.18);--ink:#12264d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#f3f8ff}
+body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:#f3f8ff}
+.hidden{display:none!important}
+#app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#fff 0%,#eef5ff 50%,#fff 100%);overflow:hidden}
+svg{display:block}
+#gate{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:8;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#dbe9ff,#fff 70%)}
+.gcard{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 22px 26px;box-shadow:0 20px 50px rgba(30,99,233,.15);animation:up .8s both}
+.gcard .ic{width:60px;height:60px;border-radius:50%;background:var(--sky);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.gcard h2{font-size:28px;margin-bottom:6px;color:var(--navy)}
+.gcard .sub{font-size:14px;color:#5a6f97;margin-bottom:22px}
+#pw{width:100%;padding:15px;border:1.5px solid var(--line);border-radius:14px;background:#f7faff;color:var(--navy);font-size:20px;text-align:center;letter-spacing:4px;outline:none;font-family:inherit}
+#pw::placeholder{letter-spacing:0;color:#9aabc9;font-size:16px}
+#pw:focus{border-color:var(--blue);background:#fff}
+.bigbtn{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:17px;font-weight:600;font-family:inherit;cursor:pointer;transition:.2s;box-shadow:0 8px 20px rgba(30,99,233,.3)}
+.bigbtn:active{transform:scale(.97)}
+#err{min-height:22px;margin-top:10px;font-size:14px;color:#d23b5a}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+section{padding:54px 20px;text-align:center}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 30%,rgba(30,99,233,.16),transparent 62%)}
+.hero h1{font-size:clamp(60px,20vw,92px);font-weight:700;color:var(--navy);line-height:1.1}
+.en{font-family:"Great Vibes","Segoe Script",cursive;direction:ltr;font-size:clamp(46px,14vw,66px);color:var(--blue);margin-top:-6px;line-height:1.2}
+.hero .line{font-size:19px;line-height:2;max-width:320px;color:var(--ink)}
+.glass{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(30,99,233,.1)}
+.hero .glass{margin-top:6px;min-width:240px}
+.hero .glass .tm{display:inline-block;margin-top:8px;padding:5px 18px;border-radius:12px;background:var(--sky);color:var(--blue-d);font-weight:600;font-size:15px}
+.down{margin-top:14px;font-size:14px;color:#5a6f97;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+h3.t{font-size:23px;font-weight:700;margin-bottom:20px;color:var(--navy)}
+.cnt{padding:26px 14px}
+.cnt .big{font-size:64px;font-weight:700;color:var(--blue);line-height:1}
+.cnt .u{font-size:18px;color:var(--navy);margin-top:6px}
+.cnt .since{margin-top:12px;font-size:14px;color:#5a6f97}
+.pills{display:flex;flex-direction:column;gap:12px}
+.pbtn{padding:15px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);font-size:18px;font-weight:600;font-family:inherit;cursor:pointer;transition:.25s;box-shadow:0 6px 16px rgba(30,99,233,.08)}
+.pbtn.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pbtn:active{transform:scale(.97)}
+#loveMsg{margin-top:22px;min-height:40px;font-size:22px;font-weight:700;color:var(--blue);opacity:0;transform:translateY(8px);transition:.6s}
+#loveMsg.show{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{perspective:800px;height:200px;cursor:pointer}
+.card .in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;font-size:16px;line-height:1.8}
+.card .f{background:linear-gradient(160deg,#2f78f2,#1647b0);color:#fff;box-shadow:0 12px 26px rgba(30,99,233,.3);font-weight:600}
+.card .b{transform:rotateY(180deg);background:#fff;border:1.5px solid var(--blue);color:var(--navy);font-size:16px;font-weight:600;box-shadow:0 12px 26px rgba(30,99,233,.15)}
+.hcirc{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.album{columns:2;column-gap:10px}
+.album .ph{break-inside:avoid;margin-bottom:10px;border-radius:16px;overflow:hidden;background:var(--sky2);box-shadow:0 8px 20px rgba(30,99,233,.14);cursor:zoom-in;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.album .ph.in{opacity:1;transform:none}
+.album img{display:block;width:100%;height:auto}
+.endbtn{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:30px;border:0;background:var(--blue);color:#fff;font-size:18px;font-weight:600;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px rgba(30,99,233,.35)}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(15,42,92,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#modal .box{width:100%;max-width:380px;background:#fff;border-radius:26px;overflow:hidden;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:up .5s both}
+#modal .top{background:linear-gradient(180deg,#2f78f2,#1647b0);padding:26px 0 22px;position:relative}
+#modal .x{position:absolute;top:12px;left:16px;color:#fff;font-size:26px;cursor:pointer;background:none;border:0;font-family:inherit}
+#modal .ic{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);margin:0 auto;display:flex;align-items:center;justify-content:center}
+#modal h4{margin-top:18px;font-size:22px;color:var(--navy)}
+#modal .txt{padding:12px 24px 26px;line-height:2.1;font-size:17px;color:var(--ink)}
+#zoom{position:fixed;inset:0;z-index:80;background:rgba(10,24,56,.94);display:flex;align-items:center;justify-content:center;padding:10px;cursor:zoom-out}
+#zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.fl{position:fixed;top:-30px;pointer-events:none;z-index:60;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(60deg)}}
+footer{height:40px}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="gate">
+  <div class="gcard">
+    <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e63e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V8a5 5 0 0110 0v2h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V8a3 3 0 00-6 0z"/></svg></div>
+    <h2>افتح يا اخويا</h2>
+    <p class="sub">اكتب كلمة السر</p>
+    <input id="pw" type="password" placeholder="كلمة السر" autocomplete="off" autocapitalize="none" autocorrect="off">
+    <button class="bigbtn" onclick="unlock()">افتح</button>
+    <div id="err"></div>
+  </div>
+</div>
+
+<main id="site" class="hidden">
+  <section class="hero">
+    <h1 class="rv">اسلام</h1>
+    <div class="en rv">Eslam</div>
+    <p class="line rv">ربنا يحفظك ليا يخويا وميحرمنيش منك بحبك ف الله يخويا</p>
+    <div class="glass rv">
+      <div>أول مرة اتعرفنا</div>
+      <div class="tm">تانية اعدادي</div>
+    </div>
+    <p class="down">اسحب لتحت</p>
+  </section>
+
+  <section class="rv">
+    <div class="glass cnt">
+      <div style="font-size:17px;color:var(--navy);margin-bottom:12px">بقالي مع اخويا</div>
+      <div class="big" id="days">0</div>
+      <div class="u">يوم</div>
+      <div class="since">من أول يناير 2025</div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h3 class="t">كمل اضغط واعرف</h3>
+    <div class="pills" id="loves"></div>
+    <div id="loveMsg"></div>
+  </section>
+
+  <section class="rv">
+    <h3 class="t">اقلب الكروت يصاحبي</h3>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h3 class="t rv">البوم ذكرياتنا</h3>
+    <div class="album" id="album"></div>
+  </section>
+
+  <section class="rv">
+    <button class="endbtn" onclick="showEnd()">افتح يا اخويا</button>
+  </section>
+  <footer></footer>
+</main>
+
+<div id="modal" class="hidden" onclick="if(event.target===this)history.back()">
+  <div class="box">
+    <div class="top"><button class="x" onclick="history.back()">×</button><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1zM4 10l8 6 8-6"/></svg></div></div>
+    <h4>اسلام</h4>
+    <p class="txt" id="mText"></p>
+  </div>
+</div>
+<div id="zoom" class="hidden" onclick="history.back()"><img id="zimg" alt=""></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CONFIG={
+  password:"eslam",
+  startDate:[2025,0,1],
+  loves:[["انت اخويا","الي عمري م حبيت زيك"],["انت السند","الي مسنود عليه ف حياتي دي"],["أنت الامان","الي كل أسراري وحياتي معاك"]],
+  cards:[["الأول","ولا عمري حبيت"],["التاني","ولا هحب"],["التالت","ولا صاحبت"],["الرابع","حد زيك واخ قبل الصاحب اتسند عليه ويكون ضهري"]],
+  photos:[["photos/01.jpg", 750, 1000], ["photos/02.jpg", 562, 1000], ["photos/03.jpg", 750, 1000], ["photos/04.jpg", 1000, 816], ["photos/05.jpg", 439, 1000], ["photos/06.jpg", 1000, 752], ["photos/07.jpg", 750, 1000], ["photos/08.jpg", 750, 1000], ["photos/09.jpg", 750, 1000], ["photos/10.jpg", 750, 1000], ["photos/11.jpg", 750, 1000], ["photos/12.jpg", 750, 1000], ["photos/13.jpg", 750, 1000], ["photos/14.jpg", 439, 1000], ["photos/15.jpg", 439, 1000], ["photos/16.jpg", 750, 1000], ["photos/17.jpg", 439, 1000], ["photos/18.jpg", 562, 1000]],
+  finalText:"ربنا يديمك ليا وميبعدناش عن بعض ونفضل طول العمر يا اسلام مع بعض ويحفظ صداقتنا ومحبتنا لآخر عمرنا"
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function watch(){document.querySelectorAll('.rv:not(.in),.ph:not(.in)').forEach(e=>io.observe(e))}
+const HEART='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6h2C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z';
+function fall(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fl';const z=10+Math.random()*18;
+  s.style.cssText+='width:'+z+'px;height:'+z+'px;left:'+Math.random()*100+'%;animation-duration:'+(5+Math.random()*5)+'s;opacity:.6;background:url("data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="'+(Math.random()<.5?'#1e63e9':'#7fb0ff')+'" d="'+HEART+'"/></svg>')+'") center/contain no-repeat';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),11000)}}
+function unlock(){
+  if($('pw').value.trim().toLowerCase()===CONFIG.password){
+    $('gate').classList.add('hidden');$('site').classList.remove('hidden');init();fall(16);scrollTo(0,0)
+  }else{$('err').textContent="كلمة السر غلط، جرب تاني";$('pw').classList.add('shake');setTimeout(()=>$('pw').classList.remove('shake'),400)}
+}
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+let started=false;
+function init(){
+  if(started)return;started=true;
+  const n=new Date(),a=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),b=Date.UTC(...CONFIG.startDate);
+  $('days').textContent=Math.floor((a-b)/864e5);
+  CONFIG.loves.forEach(([q,r])=>{const x=document.createElement('button');x.className='pbtn';x.textContent=q;
+    x.onclick=()=>{document.querySelectorAll('.pbtn').forEach(y=>y.classList.remove('sel'));x.classList.add('sel');const m=$('loveMsg');m.classList.remove('show');void m.offsetWidth;m.textContent=r;m.classList.add('show');fall(5)};$('loves').appendChild(x)});
+  CONFIG.cards.forEach(([l,t])=>{const c=document.createElement('div');c.className='card';
+    c.innerHTML='<div class="in"><div class="f"><div class="hcirc"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="'+HEART+'"/></svg></div><span></span></div><div class="b"></div></div>';
+    c.querySelector('.f span').textContent=l;c.querySelector('.b').textContent=t;c.onclick=()=>{c.classList.toggle('flip');fall(3)};$('cards').appendChild(c)});
+  CONFIG.photos.forEach(([src,w,h])=>{const d=document.createElement('div');d.className='ph';const im=document.createElement('img');im.src=src;im.width=w;im.height=h;im.alt='';im.loading='lazy';d.appendChild(im);d.onclick=()=>openZoom(src);$('album').appendChild(d)});
+  watch();
+}
+let layer=null;
+function openZoom(s){$('zimg').src=s;$('zoom').classList.remove('hidden');history.pushState({l:1},'');layer='zoom'}
+function showEnd(){$('mText').textContent=CONFIG.finalText;$('modal').classList.remove('hidden');history.pushState({l:1},'');layer='modal';fall(14)}
+window.addEventListener('popstate',()=>{$('zoom').classList.add('hidden');$('modal').classList.add('hidden');layer=null});
+watch();
+</script>
+</body>
+</html>
