@@ -276,7 +276,7 @@ const GATE_FX=(function(){
   function petal(pre){
     const box=document.getElementById('gatePetals');
     if(!box||document.hidden||!running)return;
-    if(box.childElementCount>13)return;
+    if(box.childElementCount>(W<520?12:18))return;
     const e=document.createElement('span');e.className='gpt';
     const r=Math.random();
     const kind=r<.55?0:(r<.82?1:2);
@@ -294,13 +294,14 @@ const GATE_FX=(function(){
     box.appendChild(e);
     setTimeout(function(){e.remove()},(dur-delay)*1000+800);
   }
-  function loopPetals(){petal();pt=setTimeout(loopPetals,1400+Math.random()*900)}
+  function loopPetals(){petal();pt=setTimeout(loopPetals,(W<520?1500:850)+Math.random()*(W<520?800:650))}
   function start(){
     if(running)return;running=true;
     size();draw();
     if(reduce)return;
     raf=requestAnimationFrame(step);
-    for(let i=0;i<5;i++)setTimeout(function(){petal(true)},i*260);
+    const pre=W<520?5:9;
+    for(let i=0;i<pre;i++)setTimeout(function(){petal(true)},i*220);
     pt=setTimeout(loopPetals,1600);
   }
   function stop(){
