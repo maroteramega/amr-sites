@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>لوحة تحكم صفحة اسلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#d9456b;--acc-d:#a82350;--bg:#0b0b0d;--card:#141418;--card2:#1c1c22;--line:#2a2a32;--txt:#f2f2f5;--mut:#9a9aa8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--txt);padding:16px 14px 90px;max-width:720px;margin:0 auto;font-size:15px}
+h1{font-size:21px;font-weight:800;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:16px;line-height:1.8}
+.warn{background:#2a1d10;border:1px solid #5a3a12;color:#ffcf8a;border-radius:14px;padding:12px;font-size:13px;line-height:1.8;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--acc);display:flex;align-items:center;gap:8px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 5px}
+input[type=text],input[type=password],textarea,select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:11px 12px;font-family:inherit;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{min-height:74px;resize:vertical;line-height:1.7}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{min-width:0}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.btn:active{transform:scale(.97)}
+.savebar{position:fixed;bottom:0;right:0;left:0;background:#0b0b0dee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;max-width:720px;margin:0 auto}
+.savebar .st{flex:1;font-size:12px;color:var(--mut);line-height:1.5}
+.colors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.colors label{margin:0 0 4px}
+.cwrap{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:6px 8px}
+.cwrap input[type=color]{width:34px;height:34px;border:0;background:none;padding:0;border-radius:8px}
+.cwrap span{font-size:11px;color:var(--mut);direction:ltr}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:20px;padding:7px 12px;font-size:12px;font-family:inherit;cursor:pointer}
+.pair{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.photos{display:grid;grid-template-columns:1fr;gap:10px}
+.ph{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px}
+.ph img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#000}
+.ph .n{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.ph .ops{display:flex;gap:5px}
+.ph .ops button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#22222a;color:var(--txt);font-size:14px;cursor:pointer}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<h1>لوحة تحكم صفحة اسلام</h1>
+<div class="sub">أي تعديل هنا يتحفظ على السيرفر ويظهر على صفحة الهدية على أي موبايل أو كمبيوتر.</div>
+<div class="warn">اللينك ده مفتوح من غير باسورد زي ما طلبت. أي حد معاه اللينك يقدر يعدل، فخليه لنفسك.</div>
+
+<div class="card">
+  <h2>فتح الصفحة</h2>
+  <label>كلمة السر اللي القفل بيتفتح بيها</label>
+  <input type="text" id="f_password" placeholder="eslam">
+</div>
+
+<div class="card">
+  <h2>شاشة القفل</h2>
+  <label>عنوان القفل</label>
+  <input type="text" id="f_gateTitle">
+  <label>السطر اللي تحت العنوان</label>
+  <input type="text" id="f_gateSub">
+  <label>نص زرار الفتح</label>
+  <input type="text" id="f_gateBtn">
+  <label>نص مكان كلمة السر (Placeholder)</label>
+  <input type="text" id="f_pwPh">
+  <label>رسالة كلمة السر الغلط</label>
+  <input type="text" id="f_errMsg">
+</div>
+
+<div class="card">
+  <h2>أول الصفحة</h2>
+  <label>الاسم الكبير</label>
+  <input type="text" id="f_heroName">
+  <label>الاسم بالإنجليزي</label>
+  <input type="text" id="f_heroEn">
+  <label>الجملة اللي تحت الاسم</label>
+  <textarea id="f_heroLine"></textarea>
+  <label>عنوان أول مرة اتعرفنا</label>
+  <input type="text" id="f_meetLabel">
+  <label>قيمتها</label>
+  <input type="text" id="f_meetValue">
+  <label>نص «اسحب لتحت»</label>
+  <input type="text" id="f_scrollHint">
+</div>
+
+<div class="card">
+  <h2>العدّاد</h2>
+  <label>عنوان العدّاد</label>
+  <input type="text" id="f_counterTitle">
+  <label>الجملة اللي فوق الأرقام</label>
+  <input type="text" id="f_counterCap">
+  <label>السطر اللي تحت الأرقام</label>
+  <input type="text" id="f_sinceLabel">
+  <label>تاريخ البداية (سنة-شهر-يوم)</label>
+  <input type="text" id="f_startDate" placeholder="2025-01-01" style="direction:ltr;text-align:left">
+  <label>أسماء الوحدات (يوم,ساعة,دقيقة,ثانية)</label>
+  <input type="text" id="f_counterLabels">
+</div>
+
+<div class="card">
+  <h2>الأزرار اللي بتتكلم</h2>
+  <label>عنوان القسم</label>
+  <input type="text" id="f_lovesTitle">
+  <div id="lovesBox"></div>
+  <button class="btn ghost sm" onclick="addLove()">+ زرار جديد</button>
+</div>
+
+<div class="card">
+  <h2>الكروت</h2>
+  <label>عنوان القسم</label>
+  <input type="text" id="f_cardsTitle">
+  <div id="cardsBox"></div>
+  <button class="btn ghost sm" onclick="addCard()">+ كارت جديد</button>
+</div>
+
+<div class="card">
+  <h2>الصور</h2>
+  <label>عنوان قسم الصور</label>
+  <input type="text" id="f_albumTitle">
+  <div class="photos" id="photosBox" style="margin-top:12px"></div>
+  <div class="row" style="margin-top:12px;flex-wrap:wrap">
+    <input type="file" id="fileIn" accept="image/*" multiple style="display:none" onchange="onFiles(this.files)">
+    <button class="btn" onclick="document.getElementById('fileIn').click()">+ ضيف صور من الموبايل</button>
+  </div>
+  <label>أو ضيف صورة بلينك</label>
+  <div class="row"><input type="text" id="urlIn" placeholder="https://..." style="direction:ltr;text-align:left"><button class="btn ghost" onclick="addUrl()">ضيف</button></div>
+  <div class="sub" id="upSt" style="margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <h2>آخر الصفحة</h2>
+  <label>نص الزرار الأخير</label>
+  <input type="text" id="f_endBtn">
+  <label>الرسالة الأخيرة</label>
+  <textarea id="f_finalText" style="min-height:110px"></textarea>
+</div>
+
+<div class="card">
+  <h2>الألوان</h2>
+  <div class="colors">
+    <div><label>اللون الأساسي</label><div class="cwrap"><input type="color" id="c_accent"><span id="v_accent"></span></div></div>
+    <div><label>الغامق منه</label><div class="cwrap"><input type="color" id="c_accentD"><span id="v_accentD"></span></div></div>
+    <div><label>الفاتح منه</label><div class="cwrap"><input type="color" id="c_light"><span id="v_light"></span></div></div>
+    <div><label>لون العناوين</label><div class="cwrap"><input type="color" id="c_deep"><span id="v_deep"></span></div></div>
+    <div><label>لون الخلفيات الناعم</label><div class="cwrap"><input type="color" id="c_soft"><span id="v_soft"></span></div></div>
+    <div><label>لون خلفية الصفحة</label><div class="cwrap"><input type="color" id="c_bg"><span id="v_bg"></span></div></div>
+    <div><label>لون النص</label><div class="cwrap"><input type="color" id="c_ink"><span id="v_ink"></span></div></div>
+  </div>
+  <div class="presets" id="presets"></div>
+</div>
+
+<div class="card">
+  <h2>لينك الصفحة</h2>
+  <div class="sub" id="pageLink"></div>
+</div>
+
+<div class="savebar">
+  <div class="st" id="st">جاهز</div>
+  <button class="btn ghost" onclick="location.href=PAGE">شوف الصفحة</button>
+  <button class="btn" id="saveBtn" onclick="save()">حفظ</button>
+</div>
+
+<script>
+const DBURL='https://eslam-gift-default-rtdb.europe-west1.firebasedatabase.app/gift/eslam';
+const PAGE='./';
+let CFG=null, loves=[], cards=[], photos=[], dirty=false;
+
+const TKEYS=['gateTitle','gateSub','gateBtn','pwPh','errMsg','heroName','heroEn','heroLine','meetLabel','meetValue','scrollHint','counterTitle','counterCap','sinceLabel','startDate','counterLabels','lovesTitle','cardsTitle','albumTitle','endBtn','finalText'];
+const CKEYS=['accent','accentD','light','deep','soft','bg','ink'];
+
+const PRESETS={
+  'أحمر/وردي (الأصلي)':{accent:'#d9456b',accentD:'#a82350',light:'#ee6a8a',deep:'#5a1632',soft:'#ffe8ee',bg:'#fff5f8',ink:'#3d1827'},
+  'أزرق':{accent:'#3b7ddd',accentD:'#1f4f9c',light:'#6fa4ec',deep:'#132a4d',soft:'#e8f0ff',bg:'#f6f9ff',ink:'#1b2a3d'},
+  'بنفسجي':{accent:'#8b5cf6',accentD:'#5b21b6',light:'#b294f8',deep:'#2e1065',soft:'#f1e9ff',bg:'#faf7ff',ink:'#2b1b45'},
+  'أخضر':{accent:'#1f9d6b',accentD:'#0f6b48',light:'#4fc39a',deep:'#0b3d2a',soft:'#e3f7ef',bg:'#f5fdfa',ink:'#123329'},
+  'أسود وذهبي':{accent:'#d4af37',accentD:'#a8862a',light:'#e8cd72',deep:'#111111',soft:'#f7f0da',bg:'#0f0f0f',ink:'#e8e3d6'}
+};
+
+function $(id){return document.getElementById(id)}
+function st(t,err){const e=$('st');e.textContent=t;e.style.color=err?'#ff8a8a':'var(--mut)'}
+function mark(){dirty=true;st('فيه تعديلات مش متحفظة')}
+
+async function boot(){
+  $('pageLink').innerHTML='<a href="'+PAGE+'" target="_blank">'+location.href.replace(/admin\.html.*$/,'')+'</a>';
+  try{
+    const r=await fetch(DBURL+'/config.json?x='+Date.now(),{cache:'no-store'});
+    const j=r.ok?await r.json():null;
+    if(!j){st('مفيش بيانات على السيرفر',1);return}
+    CFG=j;
+  }catch(e){st('مش قادر أوصل للسيرفر: '+e.message,1);return}
+  CFG.texts=CFG.texts||{};CFG.theme=CFG.theme||{};
+  TKEYS.forEach(k=>{const el=$('f_'+k);if(el){el.value=CFG.texts[k]||'';el.oninput=()=>{CFG.texts[k]=el.value;mark()}}});
+  $('f_password').value=CFG.password||'';$('f_password').oninput=()=>{CFG.password=$('f_password').value;mark()};
+  CKEYS.forEach(k=>{const el=$('c_'+k);el.value=CFG.theme[k]||'#000000';$('v_'+k).textContent=el.value;
+    el.oninput=()=>{$('v_'+k).textContent=el.value;CFG.theme[k]=el.value;mark()}});
+  loves=(CFG.loves||[]).map(x=>[x[0],x[1]]);
+  cards=(CFG.cards||[]).map(x=>[x[0],x[1]]);
+  photos=(CFG.photos||[]).map(p=>({...p}));
+  renderLoves();renderCards();renderPhotos();renderPresets();
+  st('جاهز');
+}
+function renderPresets(){
+  const b=$('presets');b.innerHTML='';
+  Object.keys(PRESETS).forEach(name=>{
+    const btn=document.createElement('button');btn.textContent=name;
+    btn.onclick=()=>{const p=PRESETS[name];CKEYS.forEach(k=>{CFG.theme[k]=p[k];$('c_'+k).value=p[k];$('v_'+k).textContent=p[k]});mark()};
+    b.appendChild(btn);
+  });
+}
+function renderLoves(){
+  const b=$('lovesBox');b.innerHTML='';
+  loves.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='pair';
+    const a=document.createElement('input');a.type='text';a.value=p[0];a.placeholder='نص الزرار';a.oninput=()=>{loves[i][0]=a.value;mark()};
+    const c=document.createElement('input');c.type='text';c.value=p[1];c.placeholder='اللي يظهر لما يتضغط';c.oninput=()=>{loves[i][1]=c.value;mark()};
+    const x=document.createElement('button');x.className='btn ghost sm';x.textContent='✕';x.onclick=()=>{loves.splice(i,1);renderLoves();mark()};
+    d.append(a,c,x);b.appendChild(d);
+  });
+}
+function addLove(){loves.push(['','']);renderLoves();mark()}
+function renderCards(){
+  const b=$('cardsBox');b.innerHTML='';
+  cards.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='pair';
+    const a=document.createElement('input');a.type='text';a.value=p[0];a.placeholder='وش الكارت';a.oninput=()=>{cards[i][0]=a.value;mark()};
+    const c=document.createElement('input');c.type='text';c.value=p[1];c.placeholder='اللي ورا الكارت';c.oninput=()=>{cards[i][1]=c.value;mark()};
+    const x=document.createElement('button');x.className='btn ghost sm';x.textContent='✕';x.onclick=()=>{cards.splice(i,1);renderCards();mark()};
+    d.append(a,c,x);b.appendChild(d);
+  });
+}
+function addCard(){cards.push(['','']);renderCards();mark()}
+
+async function photoSrc(p){
+  if(!p.key)return p.src;
+  try{const r=await fetch(DBURL+'/images/'+p.key+'.json');const s=await r.json();return typeof s==='string'?s:''}catch(e){return ''}
+}
+async function renderPhotos(){
+  const b=$('photosBox');b.innerHTML='';
+  for(let i=0;i<photos.length;i++){
+    const p=photos[i];
+    const d=document.createElement('div');d.className='ph';
+    const im=document.createElement('img');im.src=await photoSrc(p);im.loading='lazy';
+    const n=document.createElement('div');n.className='n';n.textContent=(i+1)+' — '+(p.key?('صورة مرفوعة '+(p.w||'')+'×'+(p.h||'')):(p.src||''));
+    const ops=document.createElement('div');ops.className='ops';
+    const up=document.createElement('button');up.textContent='↑';up.onclick=()=>{if(i>0){const t=photos[i-1];photos[i-1]=photos[i];photos[i]=t;renderPhotos();mark()}};
+    const dn=document.createElement('button');dn.textContent='↓';dn.onclick=()=>{if(i<photos.length-1){const t=photos[i+1];photos[i+1]=photos[i];photos[i]=t;renderPhotos();mark()}};
+    const rm=document.createElement('button');rm.textContent='🗑';rm.onclick=()=>{photos.splice(i,1);renderPhotos();mark()};
+    ops.append(up,dn,rm);d.append(im,n,ops);b.appendChild(d);
+  }
+}
+function compress(file){
+  return new Promise(res=>{
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=1400;let w=img.width,h=img.height;
+        if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max}
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        res({data:cv.toDataURL('image/jpeg',.82),w:w,h:h});
+      };
+      img.onerror=()=>res(null);
+      img.src=fr.result;
+    };
+    fr.onerror=()=>res(null);
+    fr.readAsDataURL(file);
+  });
+}
+async function onFiles(files){
+  if(!files||!files.length)return;
+  const list=Array.from(files);
+  for(let i=0;i<list.length;i++){
+    st('برفع صورة '+(i+1)+' من '+list.length+' ...');
+    const out=await compress(list[i]);
+    if(!out){continue}
+    const key='p'+Date.now()+Math.floor(Math.random()*1000);
+    const r=await fetch(DBURL+'/images/'+key+'.json',{method:'PUT',body:JSON.stringify(out.data)});
+    if(!r.ok){st('فشل رفع صورة: '+r.status,1);return}
+    photos.push({key:key,w:out.w,h:out.h});
+  }
+  await renderPhotos();mark();st('الصور اترفعت — اضغط حفظ');
+}
+function addUrl(){
+  const u=$('urlIn').value.trim();if(!u)return;
+  photos.push({src:u,w:1200,h:1600});$('urlIn').value='';renderPhotos();mark();
+}
+async function save(){
+  if(!CFG){st('مفيش بيانات',1);return}
+  CFG.texts=CFG.texts||{};
+  TKEYS.forEach(k=>{const el=$('f_'+k);if(el)CFG.texts[k]=el.value});
+  CFG.password=$('f_password').value;
+  CKEYS.forEach(k=>{CFG.theme[k]=$('c_'+k).value});
+  CFG.loves=loves.filter(p=>p[0].trim()||p[1].trim());
+  CFG.cards=cards.filter(p=>p[0].trim()||p[1].trim());
+  CFG.photos=photos;
+  $('saveBtn').disabled=true;st('بحفظ...');
+  try{
+    const r=await fetch(DBURL+'/config.json',{method:'PUT',body:JSON.stringify(CFG)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    dirty=false;st('اتحفظ ✓ — افتح الصفحة وشوف');
+  }catch(e){st('الحفظ فشل: '+e.message,1)}
+  $('saveBtn').disabled=false;
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+boot();
+</script>
+</body>
+</html>
